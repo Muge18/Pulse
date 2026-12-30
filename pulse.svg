@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344">
+<defs>
+<linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#0e1324"/><stop offset="1" stop-color="#29182e"/></linearGradient>
+<linearGradient id="p"><stop stop-color="#67edff"/><stop offset="1" stop-color="#fd80ba"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#8583ad" opacity=".3"/></pattern>
+</defs>
+<rect width="1200" height="344" rx="28" fill="url(#bg)"/><rect width="1200" height="344" rx="28" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#faf8ff">
+<text x="68" y="64" letter-spacing="4" font-size="16" font-weight="700" fill="#74e8ff">OVERLAYS PARA OSU!</text>
+<text x="60" y="184" font-size="120" letter-spacing="-6" font-weight="800">Pulse</text>
+<text x="68" y="241" font-size="28">Seu HUD para lives e replays</text>
+<text x="68" y="295" font-size="18" fill="#ff99c3" font-weight="bold">7.4 BETA　 /　 WINDOWS x64</text>
+<g fill="#101424" stroke-width="2"><rect x="635" y="66" width="384" height="216" rx="17" stroke="#6bdcef"/><rect x="967" y="32" width="157" height="280" rx="17" stroke="#f685b6"/></g>
+<g fill="none" stroke="url(#p)" stroke-linecap="round" stroke-linejoin="round"><path d="M681 170h67l26-41 33 87 38-110 29 64h61" stroke-width="9"/><circle cx="1046" cy="122" r="54" stroke-width="6"/><circle cx="1046" cy="122" r="30" stroke-width="2"/><path d="M991 258h103" stroke-width="6"/></g>
+<text x="659" y="101" font-weight="bold" font-size="19">98.64%</text><text x="659" y="255" font-size="21" font-weight="bold">412 ×</text><text x="1046" y="224" text-anchor="middle" font-size="27" font-weight="bold">312 pp</text>
+</g></svg>

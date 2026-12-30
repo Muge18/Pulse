@@ -1,0 +1,1863 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulse • Estúdio de overlays</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1016;color:#f5f5fc;font:14px Segoe UI,sans-serif;--pink:#ff79ad}header,nav,section,.row,label{display:flex;align-items:center;gap:10px}header{height:72px;padding:0 4%;border-bottom:1px solid #292b35;justify-content:space-between}strong{font-size:23px;letter-spacing:-1px}strong b,em{color:var(--pink)}button,select,input{font:inherit;color:inherit;background:#282b37;border:1px solid #383b48;border-radius:10px;padding:10px 14px;min-width:0;accent-color:var(--pink)}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--pink)}button:disabled{opacity:.45}nav button{background:none;border-color:transparent;color:#aaaebe}.on{background:#412636;color:#ff91bd;border-color:#864563}.primary{background:var(--pink);color:#23121f;border-color:transparent}main{max-width:1160px;margin:26px auto;padding:0 24px}section{align-items:stretch;gap:24px}aside{width:365px}article,.studio{border:1px solid #2b2e3b;background:#171922;border-radius:18px;padding:20px;margin-bottom:14px}.studio{flex:1;background:radial-gradient(#292b36 1px,transparent 1px) 0 0/18px 18px,#14161e;text-align:center}h2{font-size:16px;margin:0 0 15px}p,small,#status,#note{color:#abaec2;line-height:1.5}label{justify-content:space-between;margin:10px 0}input[type=checkbox]{width:18px;height:18px}input[type=color]{padding:2px;width:64px}.row>*{flex:1}.row button{white-space:nowrap}.row+ .row{margin-top:10px}#presets button{padding:11px 4px;font-size:13px}i{display:block;width:30px;height:48px;margin:0 auto 8px;border:2px solid;border-radius:5px;background:linear-gradient(transparent 9%,currentColor 9% 43%,transparent 43% 60%,currentColor 60% 65%,transparent 65% 74%,currentColor 74% 90%,transparent 90%);opacity:.8}button:nth-child(2) i{background:linear-gradient(transparent 14%,currentColor 14% 75%,transparent 75%)}button:nth-child(3) i{background:linear-gradient(transparent 4%,currentColor 4% 37%,transparent 37% 45%,currentColor 45% 72%,transparent 72% 80%,currentColor 80% 90%,transparent 90%)}[hidden]{display:none!important}#requests{max-width:740px;margin:auto}#requests input[type=text]{width:100%}#requests button{flex:0}#note{margin:10px 0;overflow-wrap:anywhere}
+
+body{overflow-y:scroll}header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 3%}main{margin:20px auto}article,.studio{padding:16px}aside{width:398px;flex-shrink:0}section{align-items:flex-start;gap:18px}.studio{min-width:0;position:sticky;top:10px}
+#preview{display:block;border:0;aspect-ratio:9/16;width:min(100%,max(242px,calc((100vh - 225px)*.5625)));margin:14px auto;border-radius:14px;background:#272635}
+#presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#presets button{white-space:normal;padding:9px 2px}button{line-height:1.25}button,input,select{max-width:100%}input[type=range]{width:47%;padding:0}
+.row>*{min-width:0}.row button,#requests button{flex:0 0 auto}#list .row{flex-wrap:wrap}#list .row div{flex:1 1 165px;overflow-wrap:anywhere}#filters .row label{flex:1 0 88px}
+#obs,#requests{max-width:740px;margin:auto}#obs label select{width:58%}#obsState,#help,#chat,#rep,#hint,#dims{overflow-wrap:anywhere;color:#cbbfea;line-height:1.5}#rep{font-size:13px}.picks{display:flex;gap:10px;justify-content:space-between}.picks label{gap:3px}label{flex-wrap:wrap}h2{margin-bottom:12px}#status{font-size:13px}#obsState{padding:10px 0}#dims{font-size:12px}#obs input{width:100%}#port{max-width:88px}.row{flex-wrap:wrap}#obsPass{flex:1 1 130px}#cameraNote{font-size:12px}
+@media(max-width:890px){aside{width:340px}main{padding:0 12px}.studio{padding:10px}nav button{padding:9px}.row button{white-space:normal}#status{order:4;width:100%;text-align:center}}
+@media(max-width:690px){section{flex-direction:column}aside,.studio{width:100%}.studio{position:static}#preview{width:202px}header{gap:6px}button{padding:9px}#list .row div{flex-basis:50%}}
+#hudEditor,#obs{max-width:1080px;margin:auto}#obs{max-width:870px}.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tools h2,.tools b,#sim{margin:0 auto 0 0}.tools small{flex:1 1 200px}.tools label{margin:5px 0}.tools input[type=range]{width:110px}.tools input[type=number]{width:84px}.tools output{min-width:40px}#saved{font-size:12px;color:#a4e5c5}#desk{margin:14px 0 10px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 55%,#46375355,transparent 75%),radial-gradient(#535066 1px,transparent 1px) 0 0/20px 20px,#1e1d2c}
+#hudStage{display:block;width:100%;aspect-ratio:16/9;border:none}
+#layers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}#layers>div{display:flex;align-items:center;gap:3px;border:1px solid #343743;border-radius:10px;padding-left:5px}#layers button{font-size:13px;padding:7px;background:transparent;border-color:transparent}#layers button.on{background:#422635}#layers input{cursor:pointer}
+#links>div{display:grid;grid-template-columns:165px minmax(0,1fr) 96px;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #30313c}#links small{display:block}#links input{font:13px Consolas,monospace;color:#d1cbde;padding:10px 8px}#links button{padding:9px 4px}#links>div:nth-child(-n+2) button{color:#ff98c1}#format{max-width:100%}#links>div>div{font-weight:600}
+@media(max-width:690px){#links>div{grid-template-columns:1fr 92px;gap:5px}#links input{grid-row:2;grid-column:1/-1}nav{order:5;width:100%;justify-content:center}nav button{font-size:12px;padding:8px 6px}header{justify-content:space-between}#status{width:auto;order:0}#hudEditor article{padding:10px}}
+#inspector{margin:12px 0;padding:10px 0;border-block:1px solid #333443}#inspector button,#allUnits,#none{padding:8px 10px;font-size:13px}#layers button{font-size:12px}#desk{background:radial-gradient(ellipse at 48% 110%,#25324880,transparent 75%),radial-gradient(#38384a .8px,transparent 1px) 0 0/20px 20px,#10111b}#design{font-weight:600}#desk iframe{touch-action:none}
+#hudEditor{max-width:1440px;display:grid;grid-template-columns:minmax(0,1fr) 342px;align-items:start;gap:14px}
+#hudEditor article{margin:0;min-width:0}
+#hudEditor summary{cursor:pointer;color:#ffa3c7;padding:9px 0}
+#hudEditor details{margin:7px 0 0;border-top:1px solid #343442}
+#hudEditor select{max-width:100%}
+#design{max-width:min(220px,80%)!important}
+#collection64 .tools{margin-bottom:10px}
+#nav64{display:grid;grid-template-columns:1.15fr 1fr .88fr 1fr;gap:3px;background:#101119;border-radius:12px;padding:4px;margin-bottom:14px}
+#nav64 button{font-size:12px;padding:10px 2px;background:transparent;border:0;color:#c9c9d6}
+#nav64 button.on{background:#452639;color:#ff94bc}
+#find64{display:grid;grid-template-columns:1fr 119px;gap:6px}
+#find64>*{min-width:0;width:100%;padding:9px;font-size:13px}
+#desc64{font-size:12px;color:#a9acbf;margin:12px 0}
+#layers{display:grid;grid-template-columns:1fr;max-height:clamp(215px,42vh,540px);overflow:auto;padding-right:3px;scrollbar-width:thin}
+#layers>div{padding:2px 3px 2px 8px;background:#181a25;gap:7px}
+#layers button{flex:1;text-align:left;font-size:13px;padding:8px}
+#add64{width:100%;color:#ff9dc6}
+.pane64 .tools{align-items:stretch;gap:8px;margin:12px 0}
+.pane64 .tools label{margin:0;width:100%;justify-content:space-between;padding:4px 0}
+.pane64 .tools label:has(input[type=checkbox]){justify-content:flex-start}
+.pane64 .tools b{width:100%;color:#ff9dc6}
+.pane64 small,.pane64 details{line-height:1.55;color:#bcbdd1}
+.pane64 #inspector label:has(input[type=number]){width:46%}
+.pane64 .tools button{font-size:13px}
+#hudEditor article:first-child>.tools{gap:8px}
+#hudEditor h2{font-size:17px}
+@media(max-width:960px){#hudEditor{grid-template-columns:1fr}#layers{grid-template-columns:repeat(2,minmax(0,1fr))}#nav64 button{font-size:14px}}
+
+#design{display:none!important}
+#pick70{max-width:225px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;color:#e6f9ff;background:#222c40;border:1px solid #42627e}
+#gallery70{box-sizing:border-box;margin:auto;width:min(935px,96vw);max-height:94vh;background:#131824;color:#f5f7ff;padding:20px;border:1px solid #38465e;border-radius:18px;box-shadow:0 20px 80px #0009;overflow:auto}
+#gallery70::backdrop{background:#030712ba}
+#gallery70 .line70,#tabs70{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#gallery70 .line70 strong{font-size:19px;margin-right:auto}
+#gallery70 button{font-size:13px;min-height:30px;padding:6px 11px;line-height:1.4;width:auto;flex:none}
+#gallery70 #search70{width:min(340px,44vw);min-width:100px;margin:0}
+#tabs70{margin:16px 0}
+#tabs70 button{background:transparent;border:1px solid #394357;color:#c3cddd;border-radius:16px}
+#tabs70 button.on70,#tabs70 button:hover{color:#8ce8ff;border-color:#62cceb;background:#1b3446}
+#grid70{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#grid70>div{position:relative;min-width:0}
+#grid70 button.card70{width:100%;display:block;padding:5px;background:#202737;border:1px solid #333c51;border-radius:12px;text-align:left;color:#edf4ff}
+#grid70 button.card70:hover,#grid70 button.card70[aria-pressed=true]{border-color:#70dffe;background:#224055}
+#grid70 .map70{position:relative;display:block;aspect-ratio:16/9;background:radial-gradient(ellipse,#1c2536,#0b0e18);border-radius:7px;overflow:hidden}
+.map70 span{position:absolute;min-height:2px;min-width:2px;border-radius:3px}
+#grid70 .card70>div:last-child{padding:10px 26px 5px 5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#grid70 button.star70{position:absolute;right:4px;bottom:4px;padding:3px 6px;background:transparent;border:none;font-size:18px;color:#ffd282}
+#status70{margin-right:auto;color:#acb9d2}
+@media(max-width:760px){#grid70{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:640px){#grid70 .map70{max-height:76px}#gallery70{padding:12px}}
+#mix71{box-sizing:border-box;margin:auto;width:min(930px,96vw,117vh);max-height:96vh;background:#111622;color:#eff3ff;padding:16px;border:1px solid #3e4a61;border-radius:18px;box-shadow:0 16px 90px #000a;overflow:auto}
+#mix71::backdrop{background:#050816be}
+#mix71 .bar71{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px}
+#title71{font-size:18px;margin-right:auto}
+#mix71 :is(input,select){min-width:110px;flex:1;width:0;font-size:13px;padding:9px}
+#mix71 button{font-size:13px;padding:7px 12px}
+#shelf71{position:relative;aspect-ratio:16/9;margin:10px 0;background:#0b0f19;border-radius:12px;overflow:hidden}
+#tiles71,#shelf71 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tiles71{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);z-index:2}
+#tiles71 button{position:relative;min-width:0;display:flex;justify-content:center;align-items:flex-end;background:transparent;overflow:hidden;border:3px solid #111622;border-radius:12px;color:#d7deef;font-weight:600}
+#tiles71 button:hover{background:#68cafe12}
+#tiles71 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #71e0fc;background:#59c8ff10;color:#91ecff}
+#tiles71 button[aria-pressed=true]:before{content:'✓';position:absolute;right:7px;top:6px;background:#7de5ff;color:#071523;border-radius:50%;width:20px;height:20px;line-height:20px}
+#tiles71 button:disabled{opacity:.6}
+#msg71{font-size:13px;flex:1;color:#a4dbff}
+#mix71 small{color:#aab5ce;line-height:1.35}
+#open71{width:100%;border:1px solid #447084;color:#92e8ff;margin-bottom:10px}
+@media(max-width:720px){#mix71{padding:9px}#mix71 #tiles71 button{font-size:10px;padding:4px}#mix71 .bar71{gap:5px}#mix71 button{padding:5px 7px}#gallery70{padding:10px}#gallery70 #grid70{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+main:has(#hudEditor:not([hidden])){max-width:none;margin:14px auto;padding:0 clamp(10px,1.3vw,32px)}
+#hudEditor{max-width:none;gap:0;grid-template-columns:minmax(0,1fr) 18px clamp(330px,var(--panel72,24vw),min(560px,42vw))}
+#hudEditor>article{padding:clamp(12px,1vw,22px)}
+#hudEditor>article:first-child{position:sticky;top:8px}
+#hudEditor #nav64 button,#hudEditor #layers button,#hudEditor .pane64 button,#hudEditor .pane64 label,#hudEditor .pane64 select,#hudEditor #find64 input{font-size:clamp(14px,.87vw,18px)}
+#hudEditor #layers button{padding:10px 6px;white-space:normal}
+#hudEditor #layers{max-height:max(230px,calc(100vh - 400px))}
+#hudEditor #find64{grid-template-columns:minmax(0,1fr) 45%}
+#hudEditor #find64 select{width:100%}
+#split72{touch-action:none;align-self:stretch;cursor:col-resize;display:grid;place-items:center;min-height:240px}
+#split72:after{content:"";height:78px;width:4px;border-radius:6px;background:#485267}
+#split72:hover:after,#split72:focus:after{background:#74d9ff}
+#hudEditor.big72{grid-template-columns:1fr}
+.big72 #split72,.big72>article:last-child{display:none}
+#expand72{padding:7px 10px;font-size:13px}
+#hudEditor .pane64 label{flex-wrap:wrap}
+#hudEditor .pane64 select{max-width:100%}
+#hudEditor .pane64 label:has(input[type=number]){width:100%}
+#hudEditor .pane64 input[type=range]{min-width:96px}
+#hudEditor .pane64 label input[type=checkbox]{flex:none}
+#styles72{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+#styles72 button{font-size:14px;text-align:left;padding:11px}
+#styles72 small{display:block;margin-top:4px;font-size:12px;color:#aebdd3;font-weight:400}
+#styles72 button.on small{color:inherit}
+#guide72{color:#8cddff}
+#v72 label{gap:5px;flex-wrap:wrap}
+#v72 select{max-width:65%}
+#v72 small{color:#b5c3d9;line-height:1.5}
+#editor #preview{width:min(100%,max(226px,calc((100vh - 248px)*.5625)))}
+#editor .studio .row{flex-wrap:wrap}
+@media(min-width:1450px){main:has(#editor:not([hidden])){max-width:1380px}#editor aside{width:460px}#hudEditor #sim,#hudEditor #saved{font-size:14px}}
+@media(max-width:1050px){#hudEditor{grid-template-columns:minmax(0,1fr)}#split72{display:none}#hudEditor>article:first-child{position:static;margin-bottom:10px}#hudEditor #layers{grid-template-columns:repeat(2,minmax(0,1fr))}#hudEditor .pane64 .tools label{max-width:100%}}
+@media(max-width:690px){#editor #preview{width:230px}#hudEditor #layers{grid-template-columns:minmax(0,1fr)}}
+#editor .studio label.g72{width:auto;flex:none;gap:5px;margin:0;justify-content:flex-start}
+#editor .studio .row small{margin-right:auto}
+#editor .studio .row{justify-content:flex-end}
+#editor .studio .row input[type=checkbox]{margin:0}
+#v72 h2{margin-bottom:10px}
+#hudEditor #expand72{white-space:nowrap}
+@media(min-width:1051px) and (max-height:820px){
+ main:has(#hudEditor:not([hidden])){margin-top:8px}
+ #hudEditor #desk{margin:6px 0}
+ #hudEditor>article{padding:10px}
+ #hudEditor summary{padding:6px 0}
+}
+#studio73{position:relative;width:min(100%,max(234px,calc((100vh - 248px)*.5625)));aspect-ratio:9/16;margin:14px auto;outline:1px solid #414354;border-radius:12px}
+#editor #studio73 #preview{width:100%;height:100%;margin:0;display:block;pointer-events:none}
+#handles73{position:absolute;inset:0;touch-action:none;user-select:none}
+#handles73>div{position:absolute;cursor:move;outline:1px dashed #cbdfff5e;outline-offset:-1px}
+#handles73>div:hover{outline:2px solid #a3bbde}
+#handles73>div.picked73{outline:2px solid #72e2ff;outline-offset:-2px;z-index:5}
+#handles73 i{display:none;position:absolute;right:0;bottom:0;width:18px;height:18px;background:#7fe4ff;border:2px solid #0d1b2a;border-radius:5px;cursor:nwse-resize}
+#handles73 .picked73 i{display:block}
+#handles73>div.picked73:before{content:attr(data-size);position:absolute;top:1px;left:1px;font:600 11px "Segoe UI";background:#102130df;color:#acf2ff;padding:2px 5px;border-radius:3px;pointer-events:none}
+#workspace73 h2,#workspace73 b,#saved73{margin:0 auto 0 0}
+#workspace73 button,#obsCheck73{font-size:13px;padding:8px 10px}
+#workspace73 select{max-width:66%}
+#workspace73 #pres73{width:100%;max-width:100%;margin-top:8px}
+#workspace73 small,#checkMsg73{display:block;color:#b9c9dc;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#workspace73 #saved73{color:#91e1c5;flex:1}
+.bar73,.tabs73{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0}
+#workspace73 summary{cursor:pointer;color:#ff9cc3;padding:4px 0}
+.tabs73{background:#10111a;padding:4px;border-radius:12px;margin-top:14px}
+.tabs73 button{flex:1;border:none;background:transparent;padding-inline:4px!important}
+.tabs73 button.on,#list73 .on{background:#43273d;color:#ffaaca}
+#pieces73{color:#94e8ff;border-color:#3f6f8a;width:100%}
+#list73{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0;overflow:auto;max-height:158px}
+#workspace73 #list73 button{padding:6px 9px}
+#position73{border-block:1px solid #30384b;padding:3px 0}
+#numbers73{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers73 label{margin:0;display:grid;gap:4px;min-width:0;font-size:12px;color:#bec9dc}
+#numbers73 input{min-width:0;width:100%;padding:9px}
+#nameBox73{width:min(420px,96vw);padding:22px;background:#161b28;border:1px solid #434e61;border-radius:18px;color:white}
+#nameBox73::backdrop{background:#080b15bc}
+#nameBox73 input{width:100%;margin:10px 0}
+#nameBox73 .bar73{justify-content:flex-end}
+#nameMsg73{color:#ff9cb2}
+#moments73{max-height:220px;overflow:auto}
+#moments73 div{padding:9px 0;border-bottom:1px solid #313442;overflow-wrap:anywhere}
+#obsCanvas73{max-width:65%}
+#checkMsg73{white-space:pre-line}
+@media(min-width:1100px){#editor aside{width:438px}}
+@media(min-width:1450px){#editor aside{width:490px}#editor #workspace73 button{font-size:14px}}
+@media(max-width:690px){#studio73{width:230px}}
+</style>
+<header><strong><b>◉</b> Pulse</strong><nav><button id="edit" class="on">Vertical</button><button id="wide">Horizontal</button><button id="obsTab">OBS</button><button id="maps">Pedidos <span id="count"></span></button></nav><div id="status">Aguardando osu!</div><button id="beta74">7.4 Beta</button><button id="quit">Encerrar</button></header>
+<main><section id="editor"><div class="studio"><div class="row"><small>PRÉVIA　 /　 9 × 16</small><label class="g72"><input type="checkbox" id="guide72"> Guias</label><button class="primary" id="setup">Montar no OBS ↗</button></div>
+<div id="studio73"><iframe id="preview" src="/overlay.html" title="Prévia vertical"></iframe><div id="handles73"></div></div><div id="dims"></div><small id="help">As áreas marcadas são transparentes no OBS.</small></div>
+<aside><article id="workspace73">
+<div class="bar73"><h2>HUD vertical</h2><button id="new73" class="primary">＋ Novo</button><button id="copy73">Duplicar</button></div>
+<select id="pres73" aria-label="Preset vertical"></select>
+<div class="bar73"><small id="saved73" role="status"></small><button id="save73">Salvar agora</button><button id="undo73">Desfazer</button></div>
+<details id="manage73"><summary>Organizar e compartilhar</summary>
+<div class="bar73"><button id="rename73">Renomear</button><button id="remove73">Excluir</button><button id="restore73">Restaurar cópia</button></div>
+<div class="bar73"><button id="import73">Importar JSON</button><button id="export73">Exportar JSON</button></div>
+<small>O salvamento automático mantém um rascunho por preset. Salvar agora cria um ponto de restauração.</small></details>
+<div class="tabs73"><button id="layers73" class="on">Camadas</button><button id="style73">Aparência</button><button id="clips73">Clipes</button></div>
+<div id="controls73">
+<button id="pieces73">＋ Galeria de componentes</button>
+<div id="list73"></div>
+<div id="position73">
+<div class="bar73"><b id="current73"></b><button id="minus73">Retirar</button></div>
+<div id="numbers73"><label>X<input id="x73" type="number" step="1"></label><label>Y<input id="y73" type="number" step="1"></label><label>Largura<input id="w73" type="number" step="1"></label></div>
+<div class="bar73"><button id="cx73">Centralizar X</button><button id="cy73">Centralizar Y</button><button id="reset73">Redefinir</button></div>
+</div>
+<div class="bar73"><button id="camera73">＋ Câmera</button><button id="flow73">Reorganizar cena</button></div>
+<small id="note73">Arraste na prévia. Use a alça no canto para redimensionar. Shift ou Ctrl seleciona várias camadas.</small>
+</div>
+<div id="looks73" hidden><label>Estilo das peças<select id="theme73"></select></label><label>Barra do perfil<select id="bar73"></select></label><small>Ajuste a faixa, a música e o fundo nas opções abaixo.</small></div>
+<div id="marks73" hidden><label>Marcar FC e recorde local<input type="checkbox" id="autoMark73"></label><button id="mark73">Marcar momento</button> <button id="buffer73">Salvar replay OBS</button><small id="clipMsg73">Marcações ficam no PC. Para gravar um clipe, conecte o OBS e ative o buffer de replay.</small><div id="moments73"></div></div>
+</article>
+<article id="v72"><h2>Vídeos e lives</h2><div id="styles72"></div>
+<label>Faixa extra<select id="vMode72"><option value="off">Sem faixa</option><option value="run">Combo · precisão · erros</option><option value="map">Estrelas · BPM · dificuldade</option><option value="live">PP · combo · precisão</option></select></label>
+<label>Barra de HP<input id="vHP72" type="checkbox"></label>
+<label>Reservar rodapé para legendas<input type="checkbox" id="vReserve72"></label>
+<label>Usar cores da capa<input type="checkbox" id="vAuto72"></label>
+<label>Mostrar teclas na cena<input type="checkbox" id="vKeys72"></label>
+<label>Nome na faixa<input maxlength="24" id="vIdentity72" placeholder="Automático" style="width:49%"></label>
+<small>Esses ajustes ficam salvos por cena. Ao mover as áreas de jogo ou câmera, ajuste as capturas no OBS. As guias aparecem só na prévia.</small></article>
+<article><h2>Cenas originais</h2><div class="row" id="presets"></div><button id="moreLooks" style="width:100%;margin-top:9px;font-size:13px">Ver mais layouts</button><p id="cameraNote">O OBS captura o vídeo diretamente.</p><label>Reservar câmera<input type="checkbox" id="cam"></label><label>Posição vertical<input type="range" id="position" value="50"></label><button id="alignV">Centralizar na vertical</button></article>
+<article><h2>Teclas e cliques</h2><div class="picks"><label><input type="checkbox" id="key0" checked><span id="leftName">K1</span></label><label><input type="checkbox" id="key1" checked><span id="rightName">K2</span></label><label><input type="checkbox" id="key2" ><span id="mouse1">M1</span></label><label><input type="checkbox" id="key3" ><span id="mouse2">M2</span></label></div>
+<details style="margin:10px 0"><summary style="cursor:pointer;color:#ff91bd">Ajustar teclas manualmente</summary><p>Para substituir a detecção automática, clique em cada botão e pressione a tecla desejada. O ajuste vale até voltar ao automático ou fechar o Pulse.</p>
+<div class="row"><button id="bind0">K1</button><button id="bind1">K2</button><button id="usePair">Aplicar</button><button id="useAuto">Automático</button></div><small id="bindNote" role="status"></small></details>
+<label>Usar o par mais clicado<input type="checkbox" id="autoKeys" checked></label><label>Formato<select id="shape"><option value="tiles">Blocos</option><option value="rings">Círculos</option><option value="bars">Barras</option></select></label>
+<label>Animação<select id="motion"><option value="flash">Onda</option><option value="tap">Pressão</option><option value="beat">Pulso</option><option value="off">Sem efeito</option></select></label>
+<div class="row"><button id="replay">Importar replay .osr</button><button id="clear">Limpar</button></div><div id="rep">Detecção automática de replay</div></article>
+<article><h2>Aparência</h2><label>Música e PP<input id="music" type="checkbox" checked></label><label>Estilo<select id="skin"><option value="normal">Clássico</option><option value="neon">Neon</option><option value="strip">Faixa</option><option value="clean">Sem fundo</option></select></label><label>Cor de destaque<input id="accent" type="color" value="#ff79ad"></label><label>Desfoque<input id="blur" type="range" max="12" value="5"></label><label>Escurecer<input id="dark" type="range" max="95" value="57"></label></article></aside></section>
+<div id="hudEditor" hidden>
+<article><div class="tools"><h2>HUD horizontal</h2><button id="blank71">＋ Novo HUD</button><button id="pick70" aria-haspopup="dialog">Presets ▾</button><select id="design"><option value="custom" disabled>Personalizado</option><option value="0">Completo</option><option value="1">Essencial</option><option value="2">Transmissão</option><option value="3">Linha inferior</option><option value="4">Lateral direita</option><option value="5">Lateral esquerda</option><option value="6">Quatro cantos</option><option value="7">Câmera livre</option><option value="8">Órbita</option><option value="9">Vinil</option><option value="10">Arena</option><option value="11">Panorama</option><option value="12">Estúdio Live</option><option value="13">Eclipse · Replay</option><option value="14">Overdrive · Ritmo</option><option value="15">Sakura · Live</option><option value="16">Backstage · Live</option><option value="17">Zen · Replay</option><optgroup label="Laterais"><option value="18">Rival · Esquerda</option><option value="19">Pódio · Direita</option><option value="20">Mixtape · Replay</option><option value="21">Foco · Handcam</option><option value="22">Circuito · Live</option></optgroup><optgroup label="Competição e música"><option value="23">Ascensão · Esquerda</option><option value="24">Geleira · Direita</option><option value="25">Estádio · Replay</option><option value="26">Banda · Rodapé</option><option value="27">Cume · Desafio</option><option value="28">Aurora · Música</option></optgroup><optgroup label="Replay por PP"><option value="29">Vértice · Esquerda</option><option value="30">Vértice · Direita</option><option value="31">Diretor · Duas câmeras</option></optgroup><optgroup id="own63" label="Meus presets"></optgroup></select><button id="undo">Desfazer</button><button id="toObs" class="primary">Usar no OBS ↗</button></div>
+<div class="tools"><input id="name63" placeholder="Nome do meu preset" maxlength="54" style="max-width:205px"><button id="new63">Salvar como novo</button><button id="replace63">Salvar agora</button><button id="revert66">Voltar ao último salvamento</button><label><input type="checkbox" id="auto66" checked> Salvar automaticamente meus presets</label><button id="rename63">Renomear</button><button id="delete63">Excluir</button><small id="libraryMsg"></small></div>
+<p id="liveNote" hidden>Estúdio Live · Em Usar no OBS, conecte e selecione as fontes de câmera, chat, inscrições e alertas. Aplique a cena ao trocar entre estúdio e tela cheia.</p>
+<div id="desk"><iframe id="hudStage" src="/hud.html" title="Prévia editável do HUD horizontal"></iframe></div>
+<div class="tools"><small id="sim">Prévia de demonstração</small><span id="saved">Salvo neste PC</span></div>
+</article>
+<article><div class="tools"><label><input type="checkbox" id="colors62"> Cores da capa</label><small id="auto62"></small><label><input type="checkbox" id="fade62"> Transições</label><label><input type="checkbox" id="results62"> Resultados</label><button id="example62">Ver resultado</button></div>
+<details><summary>Compartilhar preset e entender as métricas</summary>
+<div class="tools"><label><input type="checkbox" id="share62"> Importar e exportar HUD</label><div id="files62"><button id="import62">Importar JSON</button> <button id="export62">Exportar JSON</button></div><small id="msg62"></small></div>
+<small>O arquivo contém a composição e o estilo horizontal. As preferências gerais continuam neste PC. Marque os componentes abaixo para ativá-los. PP estimado aparece na seleção. PP se FC projeta o mapa inteiro com a precisão atual. O recorde compara pontos de partidas completas registradas com essa opção ligada, por jogador, cliente, mapa, modo e mods. Replays não contam. A barra de tempo vai de −100 a +100 ms. KPS usa o último segundo e BPM supõe quatro cliques por batida.</small></details>
+<div class="tools"><label>Barra do perfil<select id="bar63"><option value="hp">HP central</option><option value="halo">HP · Eclipse</option><option value="cells">HP · Bateria</option><option value="blade">HP · Lâmina</option><option value="progress">Progresso da música</option><option value="off">Ocultar</option></select></label><button id="preview63">Testar HUD no OBS · 10 s</button><small id="state63"></small></div><div id="layers"></div><div class="tools"><label><input type="checkbox" id="multi"> Seleção múltipla</label><button id="allUnits">Selecionar tudo</button><button id="none">Limpar seleção</button><small>Shift ou Ctrl + clique também seleciona vários. Arraste o canto do grupo para redimensionar.</small></div><div class="tools" id="inspector"><b id="unitName"></b><label>X <input type="number" id="posX" min="0" max="1920"></label><label>Y <input type="number" id="posY" min="0" max="1080"></label><label>Tamanho <input type="range" min="25" max="300" step="1" id="zoom"><output id="percent"></output></label><button id="cx" title="Centralizar no eixo horizontal">↔ Horizontal</button><button id="cy" title="Centralizar no eixo vertical">↕ Vertical</button><button id="center">Ambos os eixos</button></div>
+<div class="tools"><label>Estilo<select id="hudSkin"><option value="normal">Clássico</option><option value="neon">Neon</option><option value="strip">Faixa</option><option value="clean">Sem fundo</option></select></label><label>Cor do HUD <input type="color" id="hudColor"></label><label>Opacidade dos cartões <input id="opacity" type="range" min="0" max="100"></label><label>Ícones <select id="icons"><option value="line">Contorno</option><option value="solid">Preenchidos</option><option value="none">Ocultar</option></select></label></div><div class="tools"><label>Fora da partida (OBS)<select id="idleHUD"><option value="map">Só dados do mapa</option><option value="graph">Mapa e gráfico</option><option value="hide">Ocultar tudo</option><option value="all">HUD sem ranking</option></select></label><small>Usa os componentes ativos. Na partida e no replay, o HUD completo volta automaticamente. O ranking e o alvo aparecem só em partidas e replays. O editor mantém a prévia para edição.</small></div>
+<details><summary>Como ler o gráfico de dificuldade?</summary>Em osu!standard, leia da esquerda para a direita. Picos na cor do HUD indicam maior exigência de mira e os laranja, maior exigência de cliques rápidos. A linha branca marca a posição na partida. Os valores são relativos ao mapa, não ao desempenho do jogador.</details>
+<div class="tools"><label><input type="checkbox" id="onlineProfile" checked> Perfil online</label><small>Consulta o perfil público no osu!, com avatar, bandeira e posições atuais. Desative para mostrar apenas o nome e as iniciais.</small></div></article></div>
+<div id="obs" hidden><article><div class="tools"><h2>Montagem automática</h2><select id="format"><option value="overlay">Vertical · 9:16</option><option value="horizontal">Horizontal · 16:9</option></select></div><p>No OBS, habilite o servidor em Ferramentas → Configurações do servidor WebSocket. Use a porta e a senha locais. A senha não é salva.</p>
+<div class="row"><input id="port" type="number" value="4455" min="1" max="65535"><input type="password" id="obsPass" placeholder="Senha do OBS"><button id="login">Conectar</button></div>
+<div class="bar73"><button id="obsCheck73">Verificar cena</button><small>Confere fontes e posições, sem trocar a cena.</small></div><div id="checkMsg73" role="status"></div><div id="obsState" role="status">Aguardando conexão</div><div id="pick" hidden><label id="canvasRow73" hidden>Canvas de destino<select id="obsCanvas73"><option value="">Principal</option></select></label><label>Jogo<select id="gameSource"></select></label><label id="camLine">Câmera<select id="camSource"></select></label><div id="sources63" hidden><label>Chat<select id="chatSource"></select></label><label>Inscrições / meta de subs<select id="subSource"></select></label><label>Alertas<select id="alertSource"></select></label></div><p id="hint"></p><button class="primary" id="apply">Criar cena no OBS</button></div></article>
+<article><div class="tools"><h2>Fontes de navegador</h2><button id="blankOBS71">＋ Criar HUD do zero</button><button onclick="$('wide').click()">Editar HUD ↗</button></div><p>Copie o endereço e use as dimensões indicadas no OBS. Uma fonte por formato. Suas alterações aparecem no OBS pelo mesmo endereço.</p><div id="links"></div><p id="coords"></p><small>Coloque a fonte horizontal acima do jogo. Mantenha o Pulse aberto.</small></article></div>
+<div id="requests" hidden><article><h2>Pedidos de beatmaps</h2><div class="row"><input type="text" id="link" placeholder="https://osu.ppy.sh/beatmapsets/…"><button class="primary" id="add">Adicionar</button></div><div id="note" role="status"></div>
+<label>Receber pelo chat da Twitch</label><div class="row"><input type="text" id="channel" placeholder="Link da Twitch ou nome do canal"><button id="join">Conectar</button></div><p id="chat">Leitura opcional de links enviados no chat público.</p></article>
+<article><h2>Regras de download</h2><label>Modo<select id="mode"><option>Manual</option><option>Automático</option><option>Dinâmico</option></select></label><p id="desc"></p>
+<div id="filters" hidden><label>Apenas ranked<input type="checkbox" id="ranked" checked></label><div class="row" style="flex-wrap:wrap"><label>osu!<input id="osu" type="checkbox" checked></label><label>taiko<input id="taiko" type="checkbox"></label><label>catch<input id="fruits" type="checkbox"></label><label>mania<input id="mania" type="checkbox"></label></div></div>
+<label>Importar no<select id="target"><option value="auto">Jogo detectado</option><option value="lazer">osu!lazer</option><option value="stable">osu!stable</option></select></label><small id="destination">Arquivos .osz via Beatconnect</small><div class="row" id="stablePath"><input type="text" id="folder" placeholder="Pasta Songs"><button id="choose">Escolher</button></div></article><article><h2>Fila de pedidos</h2><div id="list"></div></article></div></main>
+<dialog id="nameBox73"><h2 id="nameTitle73"></h2><input id="nameField73" maxlength="54" placeholder="Nome do preset" aria-label="Nome do preset vertical"><small id="nameMsg73"></small><div class="bar73"><button id="nameCancel73">Cancelar</button><button id="nameOK73" class="primary">Salvar</button></div></dialog><dialog id="mix71" aria-label="Galeria de componentes">
+<div class="bar71"><strong id="title71"></strong><button id="cancel71">Cancelar</button></div>
+<div class="bar71"><input id="name71" maxlength="54" placeholder="Nome do novo HUD" aria-label="Nome do novo HUD"><input type="search" id="find71" placeholder="Buscar componente" aria-label="Buscar componente"><select id="source71" aria-label="Filtrar por preset"></select></div>
+<div id="shelf71"><div id="tiles71"></div></div>
+<div class="bar71"><button id="prev71">‹</button><span id="page71"></span><button id="next71">›</button><span id="msg71" role="status"></span><button id="ok71" class="primary"></button></div>
+<small>Selecione várias peças, inclusive de presets diferentes. Você poderá mover e redimensionar cada uma no editor.</small>
+</dialog>
+
+<dialog id="gallery70" aria-label="Galeria de presets"><div class="line70"><strong>Presets horizontais</strong><input type="search" placeholder="Buscar nome ou camada" id="search70" aria-label="Buscar preset"><button id="close70" aria-label="Fechar">✕</button></div><div id="tabs70"></div><div id="grid70"></div><div class="line70"><span id="status70"></span><button id="before70">‹ Anterior</button><button id="after70">Próxima ›</button></div></dialog><script src="/hud.js"></script><script src="/pp.js"></script><script>
+const $=id=>document.getElementById(id)
+let live=false,frameData
+const pairCodes=[]
+for(let i of [0,1]){
+ let b=$('bind'+i)
+ b.onclick=()=>{b.focus();b.textContent='…';$('bindNote').textContent='Pressione uma tecla.';b.onkeydown=e=>{
+ if(e.key==='Tab')return
+ e.preventDefault();e.stopPropagation()
+ if(e.repeat)return
+ if(e.key!=='Escape'){pairCodes[i]=e.keyCode;b.dataset.label=e.key.length===1?e.key.toUpperCase():e.key}
+ b.blur()
+ }}
+ b.onblur=()=>{b.onkeydown=null;b.textContent=b.dataset.label||'K'+(i+1);$('bindNote').textContent=''}
+}
+$('usePair').onclick=async()=>{
+ if(!pairCodes[0]||!pairCodes[1])return $('bindNote').textContent='Escolha as duas teclas.'
+ try{await api('keys',{a:pairCodes[0],b:pairCodes[1]});$('bindNote').textContent='Ajuste temporário aplicado.'}catch(e){$('bindNote').textContent=e.message}
+}
+$('useAuto').onclick=async()=>{await api('keys');$('bindNote').textContent='Detecção automática ativada.'}
+
+function button(name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;return b}
+let rosu,grad,beat,previous=0,lastPP,signature='',info={},cover=null
+function reset(){
+ grad?.free();beat?.free();grad=beat=null;previous=0;lastPP=undefined;signature=''
+}
+function calc(d){
+ if(!rosu||!info.content||!d.play){if(beat)reset();return}
+ const a=d.score,mode=d.mode,mods=d.lazer?d.modsList:d.mods>>>0
+ let n=a.n300+a.n100+a.misses+(mode===1||mode===2?0:a.n50)+(mode===3?a.nGeki+a.nKatu:0)
+ let sig=mode+'-'+JSON.stringify(mods)
+ if(n<previous||signature!==sig)reset()
+ if(n===previous)return lastPP
+ try{
+ if(!grad){
+ beat=new rosu.Beatmap(info.content)
+ if(beat.mode!==mode)beat.convert(mode,mods)
+ let diff=new rosu.Difficulty({mods,lazer:!!d.lazer})
+ try{grad=diff.gradualPerformance(beat)}finally{diff.free()}
+ signature=sig
+ }
+ let result=grad.nth(a,n-previous-1)
+ previous=n
+ if(result){lastPP=Math.round(result.pp);result.free()}
+ return lastPP
+ }catch(e){reset();info.content='';return}
+}
+function testPP(content){
+ info={content}
+ let a={play:true,mods:0,mode:0,score:{n300:20,n100:0,n50:0,misses:0,nGeki:0,nKatu:0,maxCombo:20}}
+ let x=calc(a);a.score.n300=50;a.score.maxCombo=50;let y=calc(a);reset();info={};return [x,y]
+}
+let serial=0,calls=new Map()
+function api(route,data={}){return new Promise((resolve,reject)=>{
+ let id=++serial;calls.set(id,{resolve,reject});chrome.webview.postMessage({route,data,id})
+})}
+chrome.webview.addEventListener('message',({data:d})=>{
+ if(d.id){let p=calls.get(d.id);calls.delete(d.id);if(p)d.error?p.reject(Error(d.error)):p.resolve(d.value);return}
+ if(d.kind==='folder'){$('folder').value=d.dir;$('folder').oninput();return}
+ if(d.kind==='unsupported'){mapKey='';reset();info={};swatch='';cover=null;live=false;frameData={lazer:true};update();$('status').textContent='Lazer detectado • leitura indisponível';return}
+ if(d.kind==='offline'){mapKey='';reset();info={};swatch='';cover=null;frameData=null;live=false;update();return}
+ if(d.kind==='map'&&d.content&&d.content===info.content&&d.image===info.image&&d.title===info.title&&d.artist===info.artist){
+ cover=d.image?(d.coverId||crypto.randomUUID()):null
+ return
+ }
+ if(d.kind==='map'){d.bid=d.content?.match(/^BeatmapID\s*:\s*([1-9]\d*)\s*$/mi)?.[1]||'';d.fingerprint=d.content?identity(d.content):'';palette(d.image);mapKey='';reset();info=d;cover=d.image?(d.coverId||crypto.randomUUID()):null;return}
+ if(d.kind!=='frame')return
+ live=true
+
+ if(d.lazer){
+ try{d.modsList=JSON.parse(d.modJson||'[]').filter(x=>x&&typeof x.acronym==='string')}catch{d.modsList=[]}
+ d.modText=d.modsList.map(m=>m.acronym).join(' ')||'NM'
+ }
+ frameData={...d,pp:calc(d)};update(true)
+})
+async function connect(){
+ try{rosu=await loadPP()}catch(e){$('help').textContent='Cálculo de PP indisponível.'}
+ $('folder').addEventListener('change',()=>api('folder',{folder:$('folder').value}))
+ if($('folder').value)await api('folder',{folder:$('folder').value})
+ await api('ready')
+ if(!localStorage.welcome74&&!(await api('check74')).test)open74()
+}
+if(!$('folder').value)api('default').then(v=>{if(!$('folder').value)$('folder').value=v})
+$('choose').onclick=async()=>{let v=await api('choose');if(v){$('folder').value=v;$('folder').oninput();api('folder',{folder:v})}}
+$('mode').onchange=()=>{let i=$('mode').selectedIndex;$('filters').hidden=i!==2;$('desc').textContent=['Cada pedido aguarda sua aprovação.','Baixa todo novo pedido válido, inclusive do chat conectado.','Baixa se a dificuldade corresponder a um modo marcado. Sem dificuldade, basta um modo do conjunto. Os demais ficam na fila.'][i]}
+$('mode').selectedIndex=0;$('mode').onchange()
+let queue=JSON.parse(localStorage.queue||'[]'),busy=false,downloading=false
+for(let a of queue)if(a.state==='Baixando…')a.state='Pendente'
+function draw(){
+ localStorage.queue=JSON.stringify(queue)
+ $('list').textContent=queue.length?'':'Nenhum pedido ainda.'
+ $('count').textContent=queue.filter(a=>!a.done).length||''
+ for(let a of queue){
+ let d=document.createElement('div'),p=document.createElement('p'),x=document.createElement('div')
+ d.className='row';x.append(a.title,p);p.textContent=[a.status,a.modes.join(', '),a.state].join(' · ');d.append(x)
+ if(!a.done){let b=button('Baixar',()=>download(a));b.disabled=downloading;d.append(b)}
+ if(a.state!=='Baixando…')d.append(button('×',()=>{queue=queue.filter(v=>v!==a);draw()}))
+ $('list').append(d)
+ }
+}
+function match(a){return $('mode').selectedIndex===1||$('mode').selectedIndex===2&&(!$('ranked').checked||a.status==='ranked')&&a.modes.some(m=>['osu','mania','fruits','taiko'].includes(m)&&$(m).checked)}
+function targetGame(){return $('target').value==='auto'?(frameData?.lazer?'lazer':'stable'):$('target').value}
+function renderDest(){
+ let lazer=targetGame()==='lazer'
+ $('stablePath').hidden=lazer
+ let msg=lazer?'O Pulse abre o .osz no lazer. Confira a importação no jogo.':'Pasta Songs do osu!stable · Beatconnect'
+ if($('destination').textContent!==msg)$('destination').textContent=msg
+}
+$('target').onchange=renderDest
+async function download(a){
+ if(downloading)return
+ downloading=true;a.state='Baixando…';draw()
+ try{a.state=await api('download',{id:a.id,target:targetGame(),folder:$('folder').value});a.done=true}
+ catch(e){a.state='Falha • '+e.message}
+ downloading=false;draw()
+}
+async function add(link){
+ if(busy||queue.length>=100){$('note').textContent='Aguarde a consulta ou libere espaço na fila de 100 pedidos.';return}
+ busy=true;$('note').textContent='Consultando osu!…'
+ try{let a=await api('map',{link})
+ if(queue.some(x=>x.id===a.id))throw Error('Esse conjunto já está na fila.')
+ a.state='Pendente';queue.unshift(a);draw();$('note').textContent='Pedido recebido.'
+ if(link===$('link').value)$('link').value=''
+ if(match(a)&&!downloading)await download(a)
+ }catch(e){$('note').textContent=e.message}
+ finally{busy=false}
+}
+$('add').onclick=()=>add($('link').value)
+$('link').onkeydown=e=>{if(e.key==='Enter')$('add').click()}
+draw()
+const designs=[
+ ['Clássico',false,'GKM','tiles',1080,720],
+ ['Destaque',false,'MGK','bars',1080,720],
+ ['Compacto',false,'KGM','rings',944,648],
+ ['Facecam',true,'GCKM','tiles',1080,768],
+ ['Mãos',true,'KGCM','bars',1080,944],
+ ['Retrato',true,'CMGK','rings',1008,840],
+ ['Palco',false,'GMK','bars',1080,768],
+ ['Topo',false,'MKG','rings',1024,800],
+ ['Rodapé',true,'GKMC','tiles',1080,896],
+ ['Estúdio',true,'CKGM','bars',976,944],
+ ['Dueto',true,'MGCK','rings',928,928],
+ ['Intervalo',true,'GCMK','tiles',1024,704],
+ ['Sprint',false,'MGK','bars',1080,720],
+ ['Disco',false,'GMK','rings',1080,720],
+ ['Dupla',true,'GCKM','bars',1080,960],
+ ['No ar',true,'CGKM','tiles',1080,832]
+]
+let preset=Math.min(designs.length-1,Number(localStorage.layout3)||0),cfg,replayName='',lastPacket='',initial=true
+const controls='skin cam autoKeys key0 key1 key2 key3 shape motion music accent blur dark position channel ranked osu taiko fruits mania folder'.split(' ')
+for(let id of controls){
+ let e=$(id),k=e.type==='checkbox'?'checked':'value'
+ if(localStorage[id]!=null)e[k]=JSON.parse(localStorage[id])
+ e.oninput=()=>{if(id.startsWith('key')||id==='autoKeys'&&!e.checked){for(let i=0;i<4;i++)localStorage['key'+i]=JSON.stringify($('key'+i).checked);$('autoKeys').checked=false;localStorage.autoKeys='false'}localStorage[id]=JSON.stringify(e[k]);if(!initial){if(sceneFields72.includes(id)&&!id73.startsWith('user-'))saveScene72();layout()}}
+}
+function read72(){
+ return {mode:$('vMode72').value,life:$('vHP72').checked,safe:$('vReserve72').checked,auto:$('vAuto72').checked,tag:$('vIdentity72').value.trim(),keys:$('vKeys72').checked}
+}
+function load72(){
+ let defaults={mode:['run','map','run','live'][preset-12]||'off',life:preset===12||preset===14,safe:preset===12||preset===13,auto:preset>=12||features.colors,tag:'',keys:preset!==13}
+ let v={...defaults,...JSON.parse(localStorage['v72.'+preset]||'{}')}
+ $('vMode72').value=v.mode;$('vHP72').checked=v.life;$('vReserve72').checked=v.safe;$('vAuto72').checked=v.auto;$('vIdentity72').value=v.tag;$('vKeys72').checked=v.keys
+}
+
+function saveScene72(){
+ let scene={}
+ for(let id of sceneFields72){let e=$(id);scene[id]=e.type==='checkbox'?e.checked:e.value}
+ localStorage['scene72.'+preset]=JSON.stringify(scene)
+}
+const sceneFields72=['cam','shape','position','music','skin','motion','accent','blur','dark']
+function chooseBase73(i){
+ localStorage.layout3=preset=i;load72()
+ $('cam').checked=designs[i][1];$('shape').value=designs[i][3];$('position').value=50
+ let scene=JSON.parse(localStorage['scene72.'+i]||'{}')
+ for(let id of sceneFields72){
+ let e=$(id),k=e.type==='checkbox'?'checked':'value'
+ if(scene[id]!=null)e[k]=scene[id]
+ localStorage[id]=JSON.stringify(e[k])
+ }
+ saveScene72()
+}
+designs.forEach(([title],i)=>{
+ let b=button(title,()=>choose(i))
+ b.style.display='grid';b.style.justifyItems='center'
+ let miniature=document.createElement('i')
+ miniature.style.cssText='display:flex;flex-direction:column;justify-content:center;gap:2px;padding:2px;background:none'
+ for(let k of designs[i][2]){let el=document.createElement('span');el.style.cssText='height:'+({G:13,C:9,K:4,M:8}[k])+'px;background:currentColor;border-radius:1px;width:'+(k==='K'?50:100)+'%;align-self:center;opacity:'+(k==='C'?.5:1);miniature.append(el)}
+ if(i>=12){
+ let hint=document.createElement('small');hint.textContent=['Clipe · legendas','Música · legendas','Jogo + mãos','Live + câmera'][i-12]
+ b.append(hint);$('styles72').append(b)
+ }else{b.prepend(miniature);$('presets').append(b)}
+})
+let expanded=preset>=6&&preset<12
+function toggleLooks(){[...$('presets').children].forEach((b,i)=>b.hidden=!expanded&&i>=6&&i!==preset);$('moreLooks').textContent=expanded?'Recolher layouts':'Ver os 12 layouts originais'}
+$('moreLooks').onclick=()=>{expanded=!expanded;toggleLooks()}
+toggleLooks()
+const defaults73={game73:'Jogo',camera73:'Câmera',track73:'Música vertical',buttons73:'Teclas verticais da cena',stats73:'Faixa e HP'}
+const master73=JSON.parse(localStorage.pulse73||'{"items":{}}')
+let id73=master73.current||'base'+preset
+let manual73={},extras73={},rects73={},auto73={},sel73=[],undo73=[],drag73=null,mixing73=false,loading73=true,action73='',mode73='layers'
+const field73=[...sceneFields72,'vMode72','vHP72','vReserve72','vAuto72','vIdentity72','vKeys72','theme73','bar73']
+function name73(k){return defaults73[k]||catalog[k]?.[0]||k}
+function save73(){
+ try{master73.current=id73;localStorage.pulse73=JSON.stringify(master73);$('saved73').textContent='Salvo neste PC';return true}
+ catch{$('saved73').textContent='Sem espaço para salvar';return false}
+}
+function capture73(){
+ let fields={}
+ for(let id of field73){let el=$(id);fields[id]=el.type==='checkbox'?el.checked:el.value}
+ return {preset,fields,manual:structuredClone(manual73),extra:structuredClone(extras73)}
+}
+function write73(){
+ if(loading73||drag73)return
+ let next=capture73(),entry=master73.items[id73]??={name:designs[preset][0]}
+ if(JSON.stringify(entry.data)===JSON.stringify(next)&&master73.current===id73)return
+ if(entry.data&&master73.current===id73){undo73.push(entry.data);if(undo73.length>32)undo73.shift()}
+ entry.data=next;save73()
+ $('undo73').disabled=!undo73.length
+}
+function load73(data){
+ preset=data.preset
+ for(let id of field73){
+ let el=$(id),value=data.fields[id]
+ if(value!=null)el[el.type==='checkbox'?'checked':'value']=value
+ }
+ manual73=structuredClone(data.manual);extras73=structuredClone(data.extra)
+}
+function menu73(){
+ const pick=$('pres73')
+ pick.replaceChildren()
+ let custom=document.createElement('optgroup'),base=document.createElement('optgroup')
+ custom.label='Meus presets';base.label='Cenas originais'
+ for(let [key,item] of Object.entries(master73.items))if(key.startsWith('user-'))custom.append(new Option(item.name,key))
+ designs.forEach(([title],i)=>base.append(new Option(title,'base'+i)))
+ if(custom.children.length)pick.append(custom)
+ pick.append(base);pick.value=id73
+ $('remove73').disabled=$('rename73').disabled=!id73.startsWith('user-')
+ $('restore73').disabled=!master73.items[id73]?.backup
+ $('undo73').disabled=!undo73.length
+}
+function switch73(key){
+ loading73=true;sel73=[];undo73=[];id73=key
+ let data=master73.items[key]?.data
+ if(data)load73(data)
+ else{
+ preset=Number(key.slice(4));manual73={};extras73={}
+ $('theme73').value='classic';$('bar73').value='hp'
+ chooseBase73(preset)
+ }
+ localStorage.layout3=preset
+ loading73=false;layout();menu73()
+}
+function choose(i){switch73('base'+i)}
+function openName73(action){
+ action73=action
+ $('nameTitle73').textContent={new:'Novo HUD vertical',copy:'Duplicar cena',rename:'Renomear preset',import:'Importar preset vertical'}[action]
+ $('nameField73').value=action==='new'?'':action==='import'?import73.name:master73.items[id73].name+(action==='copy'?' · cópia':'')
+ $('nameMsg73').textContent='';$('nameBox73').showModal();$('nameField73').select()
+}
+function submit73(){
+ let name=$('nameField73').value.trim()
+ if(!name||Object.entries(master73.items).some(([k,e])=>fold64(e.name)===fold64(name)&&(action73!=='rename'||k!==id73))){
+ $('nameMsg73').textContent='Escolha um nome único.';return
+ }
+ if(action73==='rename'){master73.items[id73].name=name;save73();menu73()}
+ else{
+ let data=action73==='import'?import73.data:capture73()
+ if(action73==='new'){
+ data.extra={};data.manual={};data.preset=0
+ Object.assign(data.fields,{music:false,cam:false,vKeys72:false,vMode72:'off',vHP72:false,vIdentity72:'',vReserve72:false,position:'50',theme73:'classic',bar73:'hp'})
+ }
+ let key='user-'+crypto.randomUUID()
+ master73.items[key]={name,data,backup:structuredClone(data)}
+ switch73(key);tab73('layers')
+ }
+ $('nameBox73').close()
+}
+function nativeRect73(x,y,w,h){return {x,y,w,h}}
+function constrain73(p){
+ let w=Math.max(1,Math.min(1080,Math.round(p.w))),h=Math.max(1,Math.min(1920,Math.round(p.h)))
+ return {x:Math.max(0,Math.min(1080-w,Math.round(p.x))),y:Math.max(0,Math.min(1920-h,Math.round(p.y))),w,h}
+}
+function compose73(c,top,sizes){
+ const first=c.boxes[0]
+ auto73={game73:nativeRect73(...first)}
+ if(c.boxes[1])auto73.camera73=nativeRect73(...c.boxes[1])
+ for(let [id,k] of [['track73','M'],['buttons73','K'],['stats73','S']])if(top[k]!=null)auto73[id]=nativeRect73(0,top[k],1080,sizes[k])
+ let r={},native={},items={}
+ for(let [k,orig] of Object.entries(auto73)){
+ let p=manual73[k]||orig
+ let w=p.w,h=k==='game73'||k==='camera73'?Math.round(w*9/16):orig.h*w/1080
+ r[k]=constrain73({...p,h})
+ if(manual73[k])native[k]={x:r[k].x,y:r[k].y,s:w/1080}
+ }
+ for(let [k,p] of Object.entries(extras73)){
+ const [,w,h]=catalog[k]
+ r[k]=constrain73({...p,h:Math.ceil(h*p.w/w)})
+ items[k]={x:r[k].x,y:r[k].y,s:r[k].w/w}
+ }
+ rects73=r
+ c.native73=native
+ c.extra73={items,theme:$('theme73').value,bar:$('bar73').value,pp:!!extras73.ladder?.pp}
+ c.boxes=[r.game73,r.camera73].filter(Boolean).map(p=>[p.x,p.y,p.w,p.h])
+ if(!loading73){write73();draw73()}
+}
+function bounds73(){
+ let a=sel73.map(k=>rects73[k]).filter(Boolean)
+ if(!a.length)return null
+ let x=Math.min(...a.map(p=>p.x)),y=Math.min(...a.map(p=>p.y))
+ return {x,y,w:Math.max(...a.map(p=>p.x+p.w))-x,h:Math.max(...a.map(p=>p.y+p.h))-y}
+}
+function select73(k,multi){
+ if(!k)sel73=[]
+ else if(multi)sel73=sel73.includes(k)?sel73.filter(i=>i!==k):[...sel73,k]
+ else sel73=[k]
+ draw73()
+}
+function draw73(){
+ sel73=sel73.filter(k=>rects73[k])
+ let area=$('handles73'),list=$('list73'),keys=Object.keys(rects73),sig=keys.join(',')
+ if(area.dataset.keys!==sig){
+ area.dataset.keys=sig;list.replaceChildren();area.replaceChildren()
+ for(let k of keys){
+ let tile=document.createElement('div');tile.dataset.layer=k;tile.title=name73(k)
+ tile.append(document.createElement('i'));area.append(tile)
+ let b=button(name73(k),e=>select73(k,e.shiftKey||e.ctrlKey));list.append(b)
+ }
+ }
+ keys.forEach((k,i)=>{
+ let p=rects73[k],el=area.children[i],active=sel73.includes(k)
+ el.classList.toggle('picked73',active)
+ list.children[i].classList.toggle('on',active)
+ el.dataset.size=p.w+' × '+p.h
+ Object.assign(el.style,{left:p.x/10.8+'%',top:p.y/19.2+'%',width:p.w/10.8+'%',height:p.h/19.2+'%'})
+ })
+ let b=bounds73();$('position73').hidden=!b
+ $('camera73').textContent=rects73.camera73?'− Câmera':'＋ Câmera'
+ if(b){
+ $('current73').textContent=sel73.length===1?name73(sel73[0]):sel73.length+' camadas'
+ $('x73').value=b.x;$('y73').value=b.y;$('w73').value=b.w
+ $('minus73').disabled=sel73.includes('game73')
+ }
+ $('note73').textContent=manual73.game73||manual73.camera73?'Capturas ajustadas. Reaplique no OBS ou use as coordenadas sob a prévia.':'Arraste para mover. Use a alça para redimensionar. Shift ou Ctrl seleciona várias peças.'
+}
+function snapshot73(){return {box:bounds73(),items:Object.fromEntries(sel73.map(k=>[k,{...rects73[k]}]))}}
+function transform73(snapshot,x,y,width){
+ let {box:b,items}=snapshot
+ if(!b||![x,y,width].every(Number.isFinite))return
+ let min=Math.max(...Object.entries(items).map(([k,p])=>Math.min(1,(defaults73[k]?200:48)/p.w)))
+ let s=Math.min(1080/b.w,1920/b.h,Math.max(min,width/b.w))
+ x=Math.max(0,Math.min(1080-b.w*s,x));y=Math.max(0,Math.min(1920-b.h*s,y))
+ for(let [k,p] of Object.entries(items)){
+ let v=constrain73({x:x+(p.x-b.x)*s,y:y+(p.y-b.y)*s,w:p.w*s,h:p.h*s})
+ if(defaults73[k])manual73[k]=v;else extras73[k]={...extras73[k],...v}
+ }
+ layout()
+}
+function place73(key,items){
+ const [,w,h]=catalog[key]
+ let preferred=Math.min(1000,w<320?Math.round(w*1.3):w)
+ for(let f of [1,.85,.68,.5]){
+ let width=Math.round(preferred*f),height=Math.ceil(h*width/w)
+ for(let y=16;y<=1904-height;y+=12)for(let x of [Math.round((1080-width)/2),12,1068-width]){
+ if(Object.values(items).every(r=>x+width+6<=r.x||y+height+6<=r.y||r.x+r.w+6<=x||r.y+r.h+6<=y))return {x,y,w:width,h:height}
+ }
+ }
+ return null
+}
+function addPieces73(){
+ let all=structuredClone(rects73),next=structuredClone(extras73)
+ let order=[...chosen71].sort(([a],[b])=>catalog[b][1]*catalog[b][2]-catalog[a][1]*catalog[a][2])
+ for(let [k,p] of order){
+ let r=place73(k,all)
+ if(!r){$('msg71').textContent='Sem espaço para '+name73(k)+'. Reduza alguma camada.';return}
+ if(k==='ladder')r.pp=['29','30','31'].includes(p.source)||!!library.find(a=>a.id===p.source)?.hud.compact71
+ all[k]=r;next[k]=r
+ }
+ extras73=next;sel73=[...chosen71.keys()]
+ mix71.close();layout()
+}
+function tab73(mode){
+ mode73=mode
+ for(let [id,k] of [['controls73','layers'],['looks73','style'],['marks73','clips']]){
+ $(id).hidden=k!==mode;$(k+'73').classList.toggle('on',k===mode)
+ }
+ for(let a of document.querySelectorAll('#editor aside>article'))if(a.id!=='workspace73')a.hidden=mode==='clips'||(mode==='layers'&&a.id!=='v72'&&!a.contains($('presets')))
+}
+
+function layout(){
+ let [name,,order,,width,cw]=designs[preset],cam=$('cam').checked
+ if(cam&&!order.includes('C'))order=order.replace('G','GC')
+ if(!cam)order=order.replace('C','')
+ const visible=[0,1,2,3].filter(i=>$('key'+i).checked)
+ if(!visible.length&&!$('autoKeys').checked)order=order.replace('K','')
+ if(!$('music').checked)order=order.replace('M','')
+ let v=read72(),style72=['clip','disc','hands','air'][preset-12]||'base'
+ if(!v.keys)order=order.replace('K','')
+
+ if(v.mode!=='off'||v.life){
+ if(preset===13||preset===15)order='S'+order
+ else order=order.replace('G','GS')
+ }
+ let bottom=v.safe?244:12,pad=v.safe?84:12
+ let sizes={G:Math.round(width*9/16),C:Math.round(cw*9/16),K:180,M:410,S:v.mode==='off'?46:216}
+ const sum=()=>[...order].reduce((a,b)=>a+sizes[b],0)
+ let available=1920-bottom-pad;let tight=cam&&sum()+18*(order.length-1)>available
+ if(tight){sizes.M=301;sizes.K=156;if(v.mode!=='off')sizes.S=196}
+ let spaces=order.length-1
+ if(cam&&sum()+spaces*18>available){
+ cw=Math.floor(Math.max(216,available-sum()+sizes.C-spaces*18)*16/9)
+ sizes.C=Math.round(cw*9/16)
+ }
+ let gap=Math.max(10,Math.min(42,Math.floor((available-sum())/Math.max(1,spaces))))
+ let room=available-sum()-gap*spaces
+ let y=Math.round(pad+Math.max(0,room)*$('position').value/100)
+
+ let top={};for(let k of order){top[k]=y;y+=sizes[k]+gap}
+ let boxes=[[(1080-width)/2,top.G,width,sizes.G]]
+ if(cam)boxes.push([(1080-cw)/2,top.C,cw,sizes.C])
+ cfg={v,style72,tight,statY:top.S||0,skin:$('skin').value,boxes,visible,keyY:top.K||0,cardY:top.M||0,music:$('music').checked,accent:$('accent').value,blur:$('blur').value,dark:$('dark').value,motion:$('motion').value,shape:$('shape').value}
+ compose73(cfg,top,sizes);boxes=cfg.boxes
+ ;[...$('presets').children,...$('styles72').children].forEach((b,i)=>b.className=id73==='base'+i?'on':'')
+ $('camLine').hidden=!cam
+ $('cameraNote').textContent=cam?'O espaço da câmera já está reservado.':'O OBS captura o jogo diretamente.'
+ $('coords').textContent=$('dims').textContent=boxes.map(([x,y,w,h],i)=>(i?'Câmera':'Jogo')+' '+w+' × '+h+' · X '+x+' · Y '+y).join('  /  ')
+ syncFormat()
+ update()
+}
+function update(telemetry=false){
+ if(!cfg)return
+ let now71=performance.now(),preview71=telemetry!==true||!document.hidden&&now71>=previewAt71
+ if(preview71){previewAt71=now71+Number(localStorage.rate71||50);renderDest()}
+ let f=frameData||{},active=live&&f.play
+ let d={...extraData(f,active),cfg,pic:cover,title:info.title||'Aguardando música',artist:info.artist||'',t:f.current||0,end:f.total||0,pp:f.pp,keys:active?f.keys:[false,false,false,false],counts:active?f.counts:[0,0,0,0]}
+ if($('autoKeys').checked){
+ let [a,b,c,e]=d.counts
+ let pair=f.lazer&&f.channels<=3?[0,1]:c+e>a+b?[2,3]:[0,1]
+ d.cfg={...cfg,visible:pair}
+ for(let i=0;i<4;i++)$('key'+i).checked=pair.includes(i)
+ }
+ let standard=f.lazer&&f.mode===0&&f.channels<=3
+ if(standard){
+ let visible=d.cfg.visible.filter(x=>x<3)
+ if(!visible.length&&d.cfg.visible.length)visible=[0,1]
+ d.cfg={...d.cfg,visible}
+ }
+ $('key3').parentNode.hidden=!!standard
+ for(let [i,id] of ['mouse1','mouse2'].entries()){
+ let txt=standard?'Smoke':f.labels?.[i+2]||'M'+(i+1);if($(id).textContent!==txt)$(id).textContent=txt
+ }
+ if(f.labels)d.cfg={...d.cfg,labels:f.labels};d.active=!!active;enhance(d,f,active);d.health=active?f.health:null
+ let test=previewUntil>Date.now()
+ if(active){test=false;previewUntil=0}
+ if($('preview63').disabled!==!!active)$('preview63').disabled=!!active
+ write71('preview63',test?'Parar teste no OBS':'Testar HUD no OBS · 10 s')
+ write71('state63',test?'Dados de exemplo no OBS':active?(f.errors?.n?'UR · '+f.errors.n+' acertos':'UR · aguardando dados'):'Na seleção, o OBS segue “Fora da partida”.')
+ d.ladder=ranking68(f,d);if(extras73.ladder||extras73.duel)d.vLadder73=ranking68(f,d,true);if(preview71)paintEditor(d,active);let outgoing=test?{...testData(d),test:true}:d,packet=JSON.stringify(outgoing)
+ if(packet!==lastPacket){lastPacket=packet;chrome.webview.postMessage({overlay:outgoing})}
+ let state=live?(f.lazer?(f.source==='lazer-replay'?'● lazer · Replay':f.play?'● lazer · Jogando':'● osu!lazer conectado'):'● osu!stable conectado'):'○ Aguardando osu!'
+ if($('status').textContent!==state)$('status').textContent=state
+ for(let [i,id] of ['leftName','rightName'].entries()){let t=(f.configured||f.labels)?.[i]||'K'+(i+1);if($(id).textContent!==t)$(id).textContent=t}
+ let source=f.labels?(f.manual?'Teclas manuais • ':f.binding==='live'?'Ao vivo • ':'Arquivo de configuração • ')+f.labels.slice(0,2).join(' e '):({'arquivo':'Replay sincronizado • .osr','replay':'Replay • cliques do osu!', 'ausente':'Replay sem dados de teclas. Importe o arquivo .osr.','incompatível':'O mapa, jogador ou mods não coincidem.'})[f.source]||'Detecção automática de replay'
+ if(f.lazer)source=f.source==='lazer-replay'?'Replay do lazer • cliques do jogo':f.play?'Partida do lazer • cliques do jogo':'Lazer • aguardando partida'
+ for(let el of [$('useAuto').closest('details'),$('replay').parentNode])if(el.hidden!==!!f.lazer)el.hidden=!!f.lazer
+ if(standard&&f.play)source+=' · K1 e K2 são as ações esquerda e direita.'
+ if(f.lazer&&f.play&&(!f.channels||f.channels>31))source='Lazer • aguardando os contadores do jogo'
+ if(!f.labels&&f.configured)source+=' · Seu teclado '+f.configured.slice(0,2).join('/')
+ if(!f.lazer&&replayName&&f.source==='arquivo')source+=' · '+replayName
+ if(!f.lazer&&replayName&&!f.play)source+=' · '+replayName
+ if($('rep').textContent!==source)$('rep').textContent=source
+ if(preview71&&!$('editor').hidden){
+ if(!live)d={...d,keys:[true,false,false,false],title:'Afterglow',artist:'Luna • Demonstração',t:87400,end:224000,pp:284,counts:[182,180,5,2]}
+ let vertical=live?d:{...testData(d),title:d.title,artist:d.artist,chart:example,keys:d.keys,counts:d.counts}
+ $('preview').contentWindow.paint?.({...vertical,guides72:$('guide72').checked},info.image)
+ }
+}
+$('preview').onload=update
+$('replay').onclick=async()=>{try{replayName=await api('replay')||replayName;update()}catch(e){replayName=e.message;update()}}
+$('clear').onclick=async()=>{await api('clear');replayName='';update()}
+$('quit').onclick=()=>api('exit')
+const tabs={edit:'editor',wide:'hudEditor',obsTab:'obs',maps:'requests'}
+for(let id in tabs)$(id).onclick=()=>{
+ for(let k in tabs){$(k).className=id===k?'on':'';$(tabs[k]).hidden=id!==k}
+ scrollTo(0,0);syncFormat();update();if(id==='wide'){frame().fit?.();reflect()}if(id==='edit')$('preview').contentWindow.measure?.()
+}
+$('setup').onclick=()=>{$('format').value='overlay';$('obsTab').click()}
+function channelName(raw){
+ let name=raw.trim().toLowerCase().replace(/^@/,'')
+ if(/^(https?:\/\/)?((www|m)\.)?twitch\.tv\//.test(name)){
+ let u=new URL(name.startsWith('http')?name:'https://'+name)
+ name=u.pathname.split('/')[1]
+ }
+ return /^[a-z0-9_]{1,25}$/.test(name)&&!['directory','videos','settings','downloads','search','clips','login'].includes(name)?name:''
+}
+let irc,attempt=0,retry
+function chat(t){$('chat').textContent=t}
+function disconnect(msg){
+ clearTimeout(retry);let old=irc;irc=null;old?.close();$('join').textContent='Conectar';$('channel').disabled=false;chat(msg)
+}
+function join(){
+ let name=channelName($('channel').value)
+ if(!name)return chat('Cole o link do canal, por exemplo https://www.twitch.tv/nomedocanal')
+ let ws=irc=new WebSocket('wss://irc-ws.chat.twitch.tv:443'),joined=false,total=0,last=0
+ $('join').textContent='Desconectar';$('channel').disabled=true;chat('Conectando a #'+name+'…')
+ let timer=setTimeout(()=>{if(irc===ws&&!joined)disconnect('O canal não confirmou a entrada. Confira o link e sua conexão.')},14000)
+ ws.onopen=()=>ws.send('NICK justinfan'+Math.floor(100000+Math.random()*899999))
+ ws.onmessage=e=>{
+ if(irc!==ws)return
+ for(let l of e.data.split('\r\n')){
+ if(l.startsWith('PING'))ws.send(l.replace('PING','PONG'))
+ if(l.includes(' 001 '))ws.send('JOIN #'+name)
+ if(l.includes(' JOIN #'+name)||l.includes(' 366 ')){joined=true;attempt=0;clearTimeout(timer);chat('● Conectado a #'+name+' · aguardando links de beatmaps')}
+ if(l.includes(' NOTICE ')||l.includes(' 403 ')){disconnect('A Twitch recusou a entrada. Confira o canal.');return}
+ if(!l.includes(' PRIVMSG #'+name+' :'))continue
+ total++;chat('● #'+name+' · '+total+' mensagens recebidas')
+ let m=l.match(/https:\/\/osu\.ppy\.sh\/(?:beatmapsets|s)\/\d+(?:#(?:osu|taiko|mania|fruits)\/\d+)?/)
+ if(m){if(busy||Date.now()-last<15000){chat('Link ignorado durante processamento ou intervalo de 15 s.');continue}
+ last=Date.now();chat('Link recebido em #'+name);add(m[0])}
+ }}
+ ws.onclose=()=>{clearTimeout(timer);if(irc!==ws)return
+ if(++attempt<=3){chat('Conexão perdida. Reconectando… '+attempt+'/3');retry=setTimeout(join,3000)}
+ else disconnect('Não foi possível conectar à Twitch. Tente novamente.')}
+}
+$('join').onclick=()=>{if(irc)return disconnect('Chat desconectado.');attempt=0;join()}
+$('channel').onkeydown=e=>{if(e.key==='Enter')$('join').click()}
+let obsSocket,seq=0,requests=new Map(),canvas,session=null
+const obsMsg=t=>$('obsState').textContent=t
+async function hash(s){return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))))}
+function rpc(requestType,requestData={}){
+ return new Promise((resolve,reject)=>{
+ let requestId=String(++seq)
+ let timer=setTimeout(()=>{requests.delete(requestId);reject(Error('OBS sem resposta.'))},7500)
+ requests.set(requestId,d=>{clearTimeout(timer);d.requestStatus.result?resolve(d.responseData||{}):reject(Error(d.requestStatus.comment||requestType))})
+ obsSocket.send(JSON.stringify({op:6,d:{requestType,requestId,requestData}}))
+ })
+}
+async function populate(){
+ await targets73()
+ canvas=await rpc('GetVideoSettings')
+ let inputs=(await rpc('GetInputList')).inputs
+ for(let id of ['gameSource','camSource']){
+ let e=$(id);e.replaceChildren(new Option(id==='gameSource'?'Selecione a captura existente':'Reservar sem fonte',''))
+ let valid=inputs.filter(o=>/game_capture|window_capture|monitor_capture|dshow_input|video_capture|pipewire|av_capture/.test(o.inputKind))
+ for(let o of valid)e.add(new Option(o.inputName,o.inputName))
+ let best=valid.find(o=>id==='gameSource'?/game_capture/.test(o.inputKind):/dshow_input|video_capture/.test(o.inputKind))
+ if(best)e.value=best.inputName
+ }
+ for(let id of ['chatSource','subSource','alertSource']){
+ let e=$(id);e.replaceChildren(new Option('Reservar sem fonte',''))
+ for(let o of inputs.filter(o=>!/^Pulse .* • Overlay$/.test(o.inputName)&&!/audio|wasapi/.test(o.inputKind)))e.add(new Option(o.inputName,o.inputName))
+ }
+ syncFormat();$('pick').hidden=false
+ obsMsg('● OBS conectado · '+canvas.baseWidth+' × '+canvas.baseHeight+' · A cena será centralizada na base atual.'+' As fontes precisam existir no OBS.')
+}
+$('login').onclick=()=>{
+ if(obsSocket){obsSocket.close();return}
+ if(!$('port').checkValidity()||!$('port').value)return obsMsg('Porta inválida.')
+ let ws=obsSocket=new WebSocket('ws://127.0.0.1:'+$('port').value)
+ $('login').textContent='Desconectar';obsMsg('Conectando ao OBS…')
+ let timeout=setTimeout(()=>ws.close(),9500)
+ ws.onclose=e=>{clearTimeout(timeout);obsSocket=null;$('pick').hidden=true;$('login').textContent='Conectar';obsMsg(e.code===4009?'Senha incorreta.':e.code===1000?'OBS desconectado.':'OBS indisponível. Abra o OBS e confira o WebSocket e a porta.')}
+ ws.onmessage=async e=>{
+ try{let {op,d}=JSON.parse(e.data)
+ if(op===0){let auth=d.authentication,login={rpcVersion:1,eventSubscriptions:0}
+ if(auth)login.authentication=await hash(await hash($('obsPass').value+auth.salt)+auth.challenge)
+ ws.send(JSON.stringify({op:1,d:login}))}
+ if(op===2){clearTimeout(timeout);await populate()}
+ if(op===7){requests.get(d.requestId)?.(d);requests.delete(d.requestId)}
+ }catch(e){obsMsg(e.message)}
+ }
+}
+$('apply').onclick=async()=>{
+ let format=$('format').value,wide=format==='horizontal',W=wide?1920:1080,H=wide?1080:1920
+ let studio=wide&&hud.studio
+ let game=$('gameSource').value,cam=studio||!wide&&cfg.boxes.length===2?$('camSource').value:''
+ let slots=studio?Object.entries(slots66(hud)).map(([id,rect])=>[$(id+'Source').value,rect]).filter(([src])=>src):[[game,wide?[0,0,W,H]:cfg.boxes[0]],...(cam?[[cam,cfg.boxes[1]]]:[])]
+ let canvasId=$('obsCanvas73').value,dest=canvasId?{canvasUuid:canvasId}:{}
+ let signature=JSON.stringify(slots.map(s=>s[0]).concat(!!studio,!!hud.mirror,canvasId))
+ if(!game||game===cam)return obsMsg('Selecione uma captura de jogo e uma câmera diferente, se usada.')
+ $('apply').disabled=true
+ try{
+ canvas=await canvas73()
+ let {baseWidth:w,baseHeight:h}=canvas,z=Math.min(w/W,h/H)
+ let fresh=!session||session.format!==format||session.game!==game||session.signature!==signature
+ if(!fresh){
+ let items=(await rpc('GetSceneItemList',{...dest,sceneName:session.name})).sceneItems
+ fresh=!session.ids.every((id,i)=>items.some(v=>v.sceneItemId===id&&v.sourceName===session.names[i]))
+ }
+ if(fresh){
+ let name=(wide?'Pulse Horizontal ':'Pulse Vertical ')+Date.now().toString().slice(-6),layer=name+' • Overlay'
+ await rpc('CreateScene',{...dest,sceneName:name})
+ let ids=[],names=slots.map(s=>s[0])
+ for(let sourceName of names)ids.push((await rpc('CreateSceneItem',{...dest,sceneName:name,sourceName})).sceneItemId)
+ ids.push((await rpc('CreateInput',{...dest,sceneName:name,inputName:layer,inputKind:'browser_source',inputSettings:{url:'http://127.0.0.1:27419/'+format,width:W,height:H,is_local_file:false,shutdown:false},sceneItemEnabled:true})).sceneItemId)
+ session={canvasId,signature,format,name,game,cam,ids,names:[...names,layer]}
+ }
+ let boxes=[...slots.map(s=>s[1]),[0,0,W,H]]
+ session.transforms=[]
+ for(let [i,[x,y,bw,bh]] of boxes.entries()){
+ let sceneItemTransform={alignment:5,positionX:(w-W*z)/2+x*z,positionY:(h-H*z)/2+y*z,boundsType:'OBS_BOUNDS_SCALE_INNER',boundsAlignment:0,boundsWidth:bw*z,boundsHeight:bh*z}
+ session.transforms.push(sceneItemTransform)
+ await rpc('SetSceneItemTransform',{...dest,sceneName:session.name,sceneItemId:session.ids[i],sceneItemTransform})
+ }
+ session.layout73=JSON.stringify(cfg.boxes)
+ obsMsg('✓ '+session.name+' pronta. Selecione essa cena no OBS.'+(!wide&&cfg.boxes.length===2&&!cam?' Espaço da câmera reservado.':''))
+ $('apply').textContent='Aplicar layout'
+ }catch(e){obsMsg('Falha na montagem • '+e.message);session=null}
+ finally{$('apply').disabled=false}
+}
+let hud=JSON.parse(localStorage.hud4||'null')||{alpha:88,accent:'#52dcff',items:arrangement(8)}
+for(let [k,v] of Object.entries(arrangement(0)))hud.items[k]??={...v,on:false}
+if(!hud.design){
+ let best=0
+ for(let i=0;i<12;i++){
+ let items=arrangement(i),keys=Object.keys(items).filter(k=>!['best','pace','timing','full','forecast'].includes(k))
+ if(keys.some(k=>items[k].on!==hud.items[k].on))continue
+ let score=keys.filter(k=>items[k].on&&items[k].x===hud.items[k].x&&items[k].y===hud.items[k].y).length
+ if(score>best){best=score;hud.design=String(i)}
+ }
+}
+let mapData={},mapKey='',profileCache=new Map()
+const example={version:'Nightfall',creator:'Aoi',bpm:184,stars:'6.42',cs:'4',ar:'9.5',hp:'6',od:'9.2',aim:Array.from({length:88},(_,i)=>Math.round(8+Math.abs(Math.sin(i*1.88)*Math.cos(i*.08))*75)),speed:Array.from({length:88},(_,i)=>Math.round(6+Math.abs(Math.cos(i*.23)*Math.sin(i*.07))*46))}
+function details(f){
+ if(!info.content||!rosu)return {}
+ let mods=f.lazer?f.modsList||[]:f.mods>>>0
+ let key=JSON.stringify([mods,f.mode,!!f.lazer])
+ if(key===mapKey)return mapData
+ mapKey=key
+ let meta={}
+ for(let l of info.content.split('[HitObjects]')[0].split('\n')){
+ let [k,...rest]=l.split(':');if(['Version','Creator'].includes(k))meta[k.toLowerCase()]=rest.join(':').trim().slice(0,100)
+ }
+ let resources=[]
+ try{
+ let map=new rosu.Beatmap(info.content);resources.push(map)
+ if(map.mode!==f.mode&&f.mode!=null)map.convert(f.mode,mods)
+ if(map.isSuspicious?.())return mapData=meta
+ let diff=new rosu.Difficulty({mods,lazer:!!f.lazer});resources.push(diff)
+ let at=diff.calculate(map);mapStats(at,map,mods,f,meta)
+ let builder=new rosu.BeatmapAttributesBuilder({map,mods})
+ let stats=builder.build();resources.push(stats)
+ meta.bpm=Math.round(map.bpm*stats.clockRate)
+ meta.stars=at.stars.toFixed(2)
+ for(let k of ['ar','cs','hp','od'])meta[k]=String(Math.round(stats[k]*10)/10)
+ if(map.mode===0){
+ let st=diff.strains(map);resources.push(st)
+ let aim=st.aim||[],speed=st.speed||[],len=aim.length
+ function bin(arr){let a=Array(88).fill(0);for(let i=0;i<arr.length;i++){let k=Math.floor(i*88/arr.length);a[k]=Math.max(a[k],arr[i])}return a}
+ let a=bin(aim),b=bin(speed),max=Math.max(...a,...b,1)
+ meta.aim=a.map(t=>Math.round(100*t/max));meta.speed=b.map(t=>Math.round(100*t/max))
+ let first=info.content.split('[HitObjects]')[1]?.trim().split('\n',1)[0]?.split(',')[2]
+ meta.start=+first||0;meta.duration=len*st.sectionLength*stats.clockRate
+ }
+ }catch{}finally{for(let r of resources.reverse())if(r.__wbg_ptr)r.free()}
+ return mapData=meta
+}
+function who(f){
+ const name=f.playerName||'',user=f.playerId>0?String(f.playerId):name,mode=['osu','taiko','fruits','mania'][f.mode]||'osu',key=mode+'/'+user
+ if(!user||!f.play||!$('onlineProfile').checked)return {name}
+ if(!profileCache.has(key)){
+ profileCache.set(key,null)
+ api('profile',{user,mode}).then(p=>{profileCache.set(key,p);update()}).catch(()=>{setTimeout(()=>profileCache.delete(key),60000)})
+ }
+ let value=profileCache.get(key)
+ return value&&(!name||value.name.replaceAll('_',' ').toLowerCase()===name.replaceAll('_',' ').toLowerCase())?value:{name}
+}
+const view=()=>$('hudStage').contentWindow
+const drafts64=JSON.parse(localStorage.drafts64||'{}')
+function cacheDesign(){
+ if(!/^([0-9]|1[0-9]|2[0-9]|3[01])$/.test(hud.design))return
+ drafts64[hud.design]=structuredClone(hud)
+ localStorage.drafts64=JSON.stringify(drafts64)
+}
+let chosen='pp',selected=[],historyHUD=[],savedHUD=JSON.stringify(hud),zoomBase
+const frame=view
+function saveHUD(){
+ markDesign();cacheDesign()
+ let snapshot=JSON.stringify(hud)
+ if(snapshot!==savedHUD){historyHUD.push(savedHUD);if(historyHUD.length>45)historyHUD.shift()}
+ localStorage.hud4=savedHUD=snapshot
+ $('undo').disabled=!historyHUD.length
+ let entry=library.find(a=>a.id===hud.design)
+ if(!entry){$('saved').textContent='Salvo neste PC';return}
+ let dirty=JSON.stringify(entry.hud)!==snapshot
+ if(!localStorage['manual66.'+hud.design]){
+ try{localStorage['manual66.'+hud.design]=JSON.stringify(entry.hud)}catch{}
+ }
+ if(dirty&&auto66.checked){
+ if(!persistLibrary(library.map(a=>a===entry?{...entry,hud:structuredClone(hud)}:a))){$('saved').textContent='Falha ao salvar';return}
+ $('design').value=hud.design
+ dirty=false
+ }
+ $('saved').textContent=dirty?'Rascunho · Salvar agora':auto66.checked?'Salvo automaticamente':'Salvo na biblioteca'
+ if(dirty)localStorage['draft66.'+hud.design]=snapshot
+ else localStorage.removeItem('draft66.'+hud.design)
+ $('revert66').disabled=auto66.checked?localStorage['manual66.'+hud.design]===snapshot:!dirty
+ $('revert66').textContent=auto66.checked?'Restaurar cópia manual':'Descartar rascunho'
+}
+function bounds(list){
+ let left=1920,top=1080,right=0,bottom=0
+ for(let [id,p] of Object.entries(list)){
+ left=Math.min(left,p.x);top=Math.min(top,p.y)
+ right=Math.max(right,p.x+p.s*catalog[id][1]);bottom=Math.max(bottom,p.y+p.s*catalog[id][2])
+ }
+ return {left,top,w:right-left,h:bottom-top}
+}
+function snapshot(){return Object.fromEntries(selected.map(id=>[id,{...hud.items[id]}]))}
+function reflect(reset=true){
+ filter64();for(let k in catalog){if(k==='background')continue;$('u-'+k).className=selected.includes(k)?'on':'';$('v-'+k).checked=hud.items[k].on}
+ $('inspector').hidden=!selected.length
+ frame().highlight?.(selected)
+ if(!selected.length)return
+ chosen=selected[0]
+ let p=hud.items[chosen],box=bounds(snapshot())
+ $('unitName').textContent=selected.length===1?catalog[chosen][0]:selected.length+' itens'
+ $('posX').value=Math.round(box.left);$('posY').value=Math.round(box.top)
+ if(reset){
+ zoomBase=snapshot()
+ let val=selected.length===1?p.s:1
+ $('zoom').value=Math.round(val*100);$('percent').textContent=Math.round(val*100)+'%'
+ }
+}
+function setSelection(ids){selected=ids;reflect()}
+function selectUnit(id,toggle=false,keep=false){
+ if(!id)selected=[]
+ else if(toggle)selected=selected.includes(id)?selected.filter(k=>k!==id):[...selected,id]
+ else if(!keep||!selected.includes(id))selected=hud.items[id]?.on?[id]:[]
+ reflect()
+}
+function changeGroup(items,dx=0,dy=0,factor=1,zooming=false){
+ if(!Object.keys(items).length)return
+ let b=bounds(items)
+ let min=Math.max(...Object.values(items).map(p=>.25/p.s))
+ let max=Math.min(1920/b.w,1080/b.h,...Object.values(items).map(p=>3/p.s))
+ let s=Math.max(min,Math.min(max,factor))
+ let x=Math.max(0,Math.min(1920-b.w*s,b.left+dx)),y=Math.max(0,Math.min(1080-b.h*s,b.top+dy))
+ for(let [id,p] of Object.entries(items))Object.assign(hud.items[id],{x:x+(p.x-b.left)*s,y:y+(p.y-b.top)*s,s:p.s*s})
+ update();reflect(!zooming);$('saved').textContent='Editando…'
+ if(zooming){let val=Math.round(100*(selected.length===1?hud.items[chosen].s:s));$('percent').textContent=val+'%';$('zoom').value=val}
+}
+function align(axis){
+ let items=snapshot(),b=bounds(items)
+ changeGroup(items,axis==='y'?0:(1920-b.w)/2-b.left,axis==='x'?0:(1080-b.h)/2-b.top);saveHUD()
+}
+function multiple(e){return e.shiftKey||e.ctrlKey||e.metaKey||$('multi').checked}
+function shortcut(e){if(document.querySelector('dialog[open]'))return
+ if($('hudEditor').hidden||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();$('allUnits').click()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}
+ if(e.key==='Escape')selectUnit(null)
+ if(!selected.length)return
+ let move={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key]
+ if(move){e.preventDefault();changeGroup(snapshot(),...move.map(n=>n*(e.shiftKey?10:1)));saveHUD()}
+}
+addEventListener('keydown',shortcut)
+$('allUnits').onclick=()=>{selected=Object.keys(hud.items).filter(k=>k!=='background'&&hud.items[k].on);reflect()}
+$('none').onclick=()=>{selectUnit(null);$('multi').checked=false}
+for(let [id,[name]] of Object.entries(catalog)){
+ if(id==='background')continue
+ let wrap=document.createElement('div'),v=document.createElement('input'),b=button(name,e=>{
+ let before=hud.items[id].on;hud.items[id].on=true
+ selectUnit(id,multiple(e));update();if(!before)saveHUD()
+ })
+ b.id='u-'+id;v.id='v-'+id;v.type='checkbox';v.title='Exibir '+name
+ v.onchange=()=>{hud.items[id].on=v.checked;if(v.checked)selectUnit(id,$('multi').checked);else{selected=selected.filter(k=>k!==id);reflect()}update();saveHUD()}
+ wrap.append(v,b);$('layers').append(wrap)
+}
+function refreshHUD(keep=false){
+ for(let id in side68)hud.items[id]??=arrangement(0)[id]
+ $('hudSkin').value=hud.skin||'normal';$('hudColor').value=hud.accent;$('opacity').value=hud.alpha;$('icons').value=hud.icons||'line'
+ if(keep&&selected.some(k=>hud.items[k].on))setSelection(selected.filter(k=>hud.items[k].on));else selectUnit(Object.keys(hud.items).find(k=>hud.items[k].on)||null);update()
+}
+$('hudStage').onload=()=>{update();reflect()}
+const auto66=$('auto66')
+auto66.checked=localStorage.auto66!=='off'
+auto66.onchange=()=>{localStorage.auto66=auto66.checked?'on':'off';saveHUD()}
+$('revert66').onclick=()=>{
+ let entry=library.find(a=>a.id===hud.design)
+ if(!entry)return
+ hud=auto66.checked&&localStorage['manual66.'+hud.design]?JSON.parse(localStorage['manual66.'+hud.design]):structuredClone(entry.hud);refreshHUD();saveHUD()
+}
+let library=JSON.parse(localStorage.pulseLibrary||'[]')
+
+function listPresets(){
+ let group=$('own63');group.replaceChildren()
+ for(let item of library)group.append(new Option(item.name,item.id))
+ group.hidden=!library.length
+}
+function markDesign(){
+ let id=hud.design||'custom'
+ $('design').value=id
+ if(!$('design').value)$('design').value='custom'
+ $('pick70').textContent=($('design').selectedOptions[0]?.text||'Personalizado')+'  ▾'
+ $('pick70').title=$('pick70').textContent
+ let own=library.find(a=>a.id===id)
+ $('revert66').hidden=$('replace63').hidden=$('rename63').hidden=$('delete63').hidden=!own
+ $('reset64').hidden=!/^([0-9]|1[0-9]|2[0-9]|3[01])$/.test(id)
+ $('theme66').value=hud.theme||'classic';$('bar63').value=hud.bar||'hp'
+ $('liveNote').hidden=!hud.studio
+ syncFormat()
+}
+function persistLibrary(next){
+ try{localStorage.pulseLibrary=JSON.stringify(next)}catch{$('libraryMsg').textContent='Sem espaço para salvar.';return false}
+ library=next;listPresets();return true
+}
+function keepPreset(action){
+ let own=library.find(a=>a.id===hud.design)
+ let name=action==='update'?own?.name:$('name63').value.trim()
+ if(!name)return $('libraryMsg').textContent='Digite o nome do preset.'
+ if(library.some(x=>x.name.toLowerCase()===name.toLowerCase()&&(action==='new'||x!==own)))return $('libraryMsg').textContent='Esse nome já existe.'
+ if(action!=='new'&&!own)return
+ let id=action==='new'?'user-'+crypto.randomUUID():own.id
+ let entry={name,id,hud:action==='rename'?own.hud:structuredClone({...hud,design:id})}
+ if(!persistLibrary(action==='new'?[...library,entry]:library.map(x=>x===own?entry:x)))return
+ hud.design=id
+ if(action!=='rename')localStorage['manual66.'+id]=JSON.stringify(hud)
+ saveHUD();update();$('name63').value='';$('libraryMsg').textContent='Salvo em Meus presets.'
+}
+$('new63').onclick=()=>keepPreset('new')
+$('replace63').onclick=()=>keepPreset('update')
+$('rename63').onclick=()=>keepPreset('rename')
+$('delete63').onclick=()=>{
+ let own=library.find(x=>x.id===hud.design)
+ if(own&&confirm('Excluir “'+own.name+'” dos meus presets? O layout fica aberto.')&&persistLibrary(library.filter(x=>x!==own))){localStorage.removeItem('manual66.'+own.id);localStorage.removeItem('draft66.'+own.id);hud.design='custom';saveHUD();update();$('libraryMsg').textContent='Preset excluído.'}
+}
+$('bar63').onchange=e=>{hud.bar=e.target.value;saveHUD();update()}
+$('design').onchange=e=>{
+ let id=e.target.value
+ if(!id||id==='custom')return
+ let saved=library.find(a=>a.id===id)
+ if(saved)hud=structuredClone(localStorage['draft66.'+id]?JSON.parse(localStorage['draft66.'+id]):saved.hud)
+ else{
+ let [theme,bar,accent]=({13:['eclipse','halo','#a493ff'],14:['drive','cells','#57ffd3'],15:['sakura','blade','#ff9bbe'],16:['backstage','cells','#ffc565'],17:['zen','halo','#a2e2ff'],18:['rival','cells','#73efc4'],19:['podium','halo','#ffba66'],20:['mixtape','blade','#fe92c5'],21:['focus','hp','#88cfff'],22:['circuit','cells','#b69aff'],23:['surge','cells','#baff48'],24:['glacier','halo','#73eaff'],25:['relay','blade','#ff8549'],26:['groove','hp','#ff86ad'],27:['summit','cells','#ffd785'],28:['dawn','halo','#a5a2ff'],29:['vertex','hp','#9fffc9'],30:['vertex','hp','#9fffc9'],31:['director','hp','#b3d6ff']})[id]||['classic','hp','#52dcff']
+ hud=drafts64[id]?structuredClone(drafts64[id]):{theme,alpha:88,accent,skin:id==='17'?'clean':'normal',icons:'line',bar,items:arrangement(+id),design:id,studio:id==='12'||id==='16',mirror:id==='16'}
+ }
+ $('libraryMsg').textContent='';$('name63').value=''
+ refreshHUD();saveHUD()
+}
+listPresets()
+let previewUntil=0
+$('preview63').onclick=()=>{
+ previewUntil=previewUntil?0:Date.now()+10000
+ update()
+ if(previewUntil)setTimeout(()=>{if(Date.now()>=previewUntil){previewUntil=0;update()}},10020)
+}
+
+$('undo').onclick=()=>{if(!historyHUD.length)return;hud=JSON.parse(savedHUD=historyHUD.pop());refreshHUD(true);saveHUD()}
+$('center').onclick=()=>align('xy')
+$('cx').onclick=()=>align('x');$('cy').onclick=()=>align('y')
+for(let axis of ['X','Y'])$('pos'+axis).onchange=e=>{let b=bounds(snapshot());changeGroup(snapshot(),axis==='X'?+e.target.value-b.left:0,axis==='Y'?+e.target.value-b.top:0);saveHUD()}
+$('zoom').oninput=e=>changeGroup(zoomBase,0,0,e.target.value/100/(selected.length===1?zoomBase[chosen].s:1),true)
+$('icons').onchange=()=>{hud.icons=$('icons').value;update();saveHUD()}
+$('idleHUD').value=localStorage.idleHUD||'map'
+$('idleHUD').onchange=()=>{localStorage.idleHUD=$('idleHUD').value;update()}
+$('onlineProfile').checked=localStorage.allowProfile!=='false'
+$('onlineProfile').onchange=()=>{localStorage.allowProfile=$('onlineProfile').checked;update()}
+$('alignV').onclick=()=>{$('position').value=50;$('position').oninput()}
+$('hudSkin').onchange=()=>{hud.skin=$('hudSkin').value;update();saveHUD()}
+$('hudColor').oninput=e=>{hud.accent=e.target.value;update()}
+$('opacity').oninput=e=>{hud.alpha=+e.target.value;update()}
+for(let k of ['zoom','hudColor','opacity'])$(k).onchange=saveHUD
+function score71(raw,mode,n){
+ if(!n||raw<=0||mode===3)return raw
+ let v=mode===0?(n*n*32.57+100000)*raw/1e6:mode===1?(n*1109+100000)*raw/1e6:Math.pow(raw/1e6*n,2)*21.62+raw/10
+ let lo=Math.floor(v)
+ return v-lo===.5?lo+lo%2:Math.round(v)
+}
+function scale71(f,chart){
+ let opt=localStorage.score71||'auto'
+ const classic=!!f.lazer&&f.mode!==3&&(opt==='classic'||(opt==='auto'&&f.classicScore))
+ const n=(f.mode===0?chart.objects:0)||f.basicCount||chart.objects||0
+ return {classic,n}
+}
+let previewAt71=0
+function write71(id,value){const e=$(id);if(e.textContent!==value)e.textContent=value}
+
+function extraData(f,active){
+ let chart=details(f),{classic,n:basic}=scale71(f,chart)
+ let raw=f.standardPoints??f.points??0
+ let points=classic?(basic?score71(raw,f.mode,basic):f.points):raw
+ if(f.lazer)write71('scale71',classic?'Clássico · '+(basic?basic+' objetos':'aguardando mapa'):'Moderno')
+ else write71('scale71','Somente osu!lazer')
+ let a=f.score||{},n=a.n300||0,b=a.n100||0,c=a.n50||0,m=a.misses||0,g=a.nGeki||0,k=a.nKatu||0
+ let [good,total]=[[6*n+2*b+c,6*(n+b+c+m)],[2*n+b,2*(n+b+m)],[n+b+c,n+b+c+m+k],[6*(g+n)+4*k+2*b+c,6*(g+n+k+b+c+m)]][f.mode]||[0,0]
+ let mods=f.mods>>>0
+ let names=['NF','EZ','TD','HD','HR','SD','DT','RX','HT','NC','FL','AT','SO','AP','PF','4K','5K','6K','7K','8K','FI','RD','CN','TP','9K','CO','1K','3K','2K','V2','MR']
+ let text=names.filter((_,i)=>(mods&(1<<i))&&!(i===6&&(mods&512))&&!(i===5&&(mods&16384))).join(' ')
+ return {idle:active?'all':live&&info.title?$('idleHUD').value:'hide',hud,chart,classic,basic,user:who(f),score:active&&(!f.lazer||total>0||f.combo>0)?points||0:0,combo:active?f.combo:0,maxcombo:active?a.maxCombo:0,accuracy:active&&f.lazer&&total?(100*f.accuracy).toFixed(2)+'%':active&&total?(100*good/total).toFixed(2)+'%':'—',hits:active?[n,b,c,m]:[0,0,0,0],mods:active?f.modText||text||'NM':'—'}
+}
+function testData(d){
+ return {...d,ladder:$('rank68').value==='off'?null:{example:true,compact:$('rank68').value==='pp'||(['auto','solo'].includes($('rank68').value)&&(hud.compact71||['vertex','director'].includes(hud.theme)))},result:null,idle:'all',health:Number($('demoHP66').value)/100,chart:example,user:{name:'Solstice',country:'BR',world:74,national:3,demo:true},title:d.title==='Aguardando música'?'Afterglow':d.title,artist:d.artist||'Luna',score:872534,combo:468,maxcombo:572,hits:[378,7,1,1],mods:'HD DT',accuracy:'98.26%',pp:281,keys:[true,false,false,false],counts:[221,216,4,1],t:87000,end:162000}
+}
+function paintEditor(d,active){
+ if($('hudEditor').hidden)return
+ if($('demoHP66').disabled!==!!active)$('demoHP66').disabled=!!active;let sample=active?d:testData(d)
+ write71('sim',active?'● Partida ao vivo · 1920 × 1080':'Exemplo de partida · Apenas na prévia')
+ frame().paintHUD?.(sample,info.image)
+}
+function syncFormat(){
+ let wide=$('format').value==='horizontal'
+ $('camLine').hidden=wide?!hud.studio:!$('cam').checked; $('sources63').hidden=!wide||!hud.studio
+ $('hint').textContent=wide&&hud.studio?'Estúdio Live · Use fontes existentes no OBS. Campos vazios reservam o espaço.':wide?'Jogo em tela cheia com HUD transparente. Adicione a câmera no OBS onde preferir.':$('dims').textContent
+ $('coords').hidden=wide
+}
+$('format').onchange=syncFormat
+$('toObs').onclick=()=>{$('format').value='horizontal';syncFormat();$('obsTab').click()}
+for(let [id,[title,w,h]] of Object.entries({horizontal:['HUD horizontal',1920,1080],overlay:['Cena vertical',1080,1920]})){
+ let row=document.createElement('div'),name=document.createElement('div'),size=document.createElement('small'),url=document.createElement('input')
+ size.textContent=w+' × '+h;name.append(title,size)
+ url.readOnly=true;url.value='http://127.0.0.1:27419/'+id;url.onclick=()=>url.select();url.setAttribute('aria-label',title)
+ let copy=button('Copiar',async()=>{try{await api('copy',{target:id});copy.textContent='Copiado ✓'}catch{url.select();copy.textContent='Ctrl+C'}setTimeout(()=>copy.textContent='Copiar',1600)})
+ row.append(name,url,copy);$('links').append(row)
+}
+
+let features={colors:true,results:true,fade:true,share:true,...JSON.parse(localStorage.features62||'{}')}
+let swatch='',previousRun=null,summary=null,hideTimer,attrs,fcKey='',fcValue,presses=[],lastCounts=[],lastT=0
+const extras62=['forecast','full','timing','best','pace']
+function palette(image){
+ swatch='';syncFeatures()
+ if(!image)return
+ let im=new Image()
+ im.onload=()=>{
+ if(image!==info.image)return
+ let c=document.createElement('canvas');c.width=c.height=36
+ let ctx=c.getContext('2d');ctx.drawImage(im,0,0,36,36)
+ let px=ctx.getImageData(0,0,36,36).data,bins=new Map()
+ for(let i=0;i<px.length;i+=4){
+ let rgb=Array.from(px.slice(i,i+3)),hi=Math.max(...rgb),lo=Math.min(...rgb)
+ if(hi<45||hi-lo<14||px[i+3]<128)continue
+ let k=rgb.map(v=>v>>6).join(''),a=bins.get(k)||[0,0,0,0,0]
+ a[3]++;a[4]+=(hi-lo)*Math.sqrt(hi)
+ rgb.forEach((v,j)=>a[j]+=v);bins.set(k,a)
+ }
+ let a=[...bins.values()].sort((x,y)=>y[4]-x[4])[0]
+ if(!a)return
+ let v=a.slice(0,3),min=Math.min(...v),max=Math.max(...v)
+ swatch='#'+v.map(n=>Math.round(116+136*(n-min)/Math.max(1,max-min)).toString(16).padStart(2,'0')).join('')
+ syncFeatures();update()
+ }
+ im.src=image
+}
+function estimate(options){
+ let p,out
+ try{
+ p=new rosu.Performance({...options,mods:attrs.mods,lazer:attrs.lazer})
+ out=p.calculate(attrs.at)
+ return Number.isFinite(out.pp)?Math.round(out.pp):null
+ }catch{return null}finally{out?.free();p?.free()}
+}
+function mapStats(at,map,mods,f,meta){
+ attrs?.at?.free();attrs={at,mods,lazer:!!f.lazer};fcKey=''
+ meta.max73=at.maxCombo;meta.objects=[map.nObjects,at.maxCombo,(at.nFruits||0)+(at.nDroplets||0),(at.nObjects||map.nObjects)+(f.lazer?(at.nHoldNotes||0):0)][map.mode]
+ meta.forecast=[95,98,99,100].map(accuracy=>estimate({accuracy,misses:0}))
+}
+function identity(text){
+ let a=2166136261,b=5381
+ for(let i=0;i<text.length;i++){a=Math.imul(a^text.charCodeAt(i),16777619);b=Math.imul(b,33)^text.charCodeAt(i)}
+ return (a>>>0).toString(36)+(b>>>0).toString(36)
+}
+function finish(run){
+ if(!run?.complete)return
+ let prev=run.best
+ if(run.track&&(!prev||run.points>prev.points)){
+ try{localStorage.setItem(run.key,JSON.stringify({points:run.points,pp:run.pp}));run.record=!!prev}catch{}
+ }
+ if($('autoMark73').checked&&!run.replay&&(run.record||run.fc73))mark73([run.fc73?'FC':'',run.record?'Recorde':''].filter(Boolean).join(' + '),run.title,run.time73)
+ if(!features.results)return
+ summary=run
+ clearTimeout(hideTimer);hideTimer=setTimeout(()=>{summary=null;update()},9000)
+}
+function enhance(d,f,active){
+ let color=features.colors&&swatch
+ if(color)d.hud={...hud,accent:color}
+ if(d.cfg.v.auto&&swatch)d.cfg={...d.cfg,accent:swatch}
+ d.fade=features.fade
+ if(!active){
+ if(live)finish(previousRun)
+ else summary=null
+ previousRun=null;presses=[];lastCounts=[];lastT=0
+ }else{
+ summary=null
+ let a=f.score||{},m=d.chart,now=performance.now()
+ let hits=d.hits.reduce((x,y)=>x+y,0)+(f.mode===3?(a.nGeki||0)+(a.nKatu||0):0)-(f.mode===2?a.n50||0:0)
+ if(d.t<lastT-350||hits<(previousRun?.hits||0)){presses=[];lastCounts=[];previousRun=null}
+ lastT=d.t
+ let count=d.counts.reduce((x,y,i)=>x+(i< (f.lazer&&f.mode===0?2:4)?Math.min(30,Math.max(0,y-(lastCounts[i]??y))):0),0)
+ lastCounts=d.counts.slice()
+ while(count-->0)presses.push(now)
+ let expired=0
+ while(expired<presses.length&&now-presses[expired]>=2000)expired++
+ if(expired)presses.splice(0,expired)
+ d.kps=0;d.rhythm=Array(20).fill(0)
+ for(let t of presses){let age=now-t;if(age<1000)d.kps++;d.rhythm[19-Math.floor(age/100)]++}
+ d.errors=f.mode===2?null:f.errors
+ if(attrs&&m.objects&&hits){
+ let key=d.accuracy+'|'+f.mode
+ if(fcKey!==key){fcKey=key;fcValue=estimate({accuracy:parseFloat(d.accuracy)||0,misses:0,combo:attrs.at.maxCombo})}
+ d.fc=fcValue
+ }
+ let replay=f.isReplay||['replay','arquivo','lazer-replay','ausente','incompatível'].includes(f.source)
+ let key=(d.classic?'pb65classic.':'pb62.')+identity(JSON.stringify([info.fingerprint,f.mode,!!f.lazer,f.modsList||f.mods,f.playerName?.toLowerCase()]))
+ let track=(hud.items.best.on||extras73.best||$('autoMark73').checked)&&!replay&&!!f.playerName&&!!info.fingerprint
+ d.replay=!!replay
+ if(track)d.best=previousRun?.key===key&&previousRun.track?previousRun.best:JSON.parse(localStorage.getItem(key)||'null')
+ if(hits&&(!previousRun?.complete||hits>=previousRun.hits&&key===previousRun.key)){
+ previousRun={key,track,replay,time73:d.t,fc73:a.misses===0&&m.max73>0&&d.maxcombo>=m.max73,best:d.best,hits,complete:!!m.objects&&hits>=m.objects,title:d.title,artist:d.artist,user:d.user,points:Number(d.score||0),pp:d.pp,accuracy:d.accuracy,combo:d.maxcombo,misses:a.misses,mods:d.mods,accent:color||hud.accent}
+ }
+ }
+ if(features.results&&summary){
+ let {key,track,best,...card}=summary
+ if(!$('onlineProfile').checked)card.user={name:card.user?.name}
+ d.result=card
+ }
+}
+function syncFeatures(){
+ for(let k of ['colors','results','fade','share'])$(k+'62').checked=features[k]
+ $('files62').hidden=!features.share
+ $('example62').hidden=!features.results
+ $('auto62').textContent=features.colors&&swatch?'Cor da capa '+swatch:'Cor manual'
+}
+for(let k of ['colors','results','fade','share'])$(k+'62').onchange=e=>{
+ features[k]=e.target.checked;localStorage.features62=JSON.stringify(features)
+ if(k==='colors')palette(info.image)
+ if(k==='results')summary=null
+ syncFeatures();update()
+}
+function importHUD(raw){
+ let src=JSON.parse(raw)
+ if(src?.pulse!==1||!src.hud?.items)throw Error('Arquivo incompatível.')
+ let h=src.hud
+ if(!/^#[a-f0-9]{6}$/i.test(h.accent)||!Number.isFinite(h.alpha)||h.alpha<0||h.alpha>100||!['normal','neon','strip','clean'].includes(h.skin||'normal')||!['line','solid','none'].includes(h.icons||'line'))throw Error('Estilo inválido.')
+ let items={}
+ for(let [id,[,w,hgt]] of Object.entries(catalog)){
+ let p=h.items[id]??(side68[id]?arrangement(0)[id]:null)
+ if(!p||typeof p.on!=='boolean'||![p.x,p.y,p.s].every(Number.isFinite)||p.s<0.249||p.s>3.001||p.x< -1||p.y< -1||p.x+w*p.s>1921||p.y+hgt*p.s>1081)throw Error('Posição inválida em '+id)
+ items[id]={on:p.on,x:p.x,y:p.y,s:p.s}
+ }
+ hud={design:'custom',compact71:!!h.compact71,studio:h.studio===true,mirror:h.mirror===true,theme:['eclipse','drive','sakura','backstage','zen','rival','podium','mixtape','focus','circuit','surge','glacier','relay','groove','summit','dawn','vertex','director'].includes(h.theme)?h.theme:'classic',bar:['hp','off','progress','halo','cells','blade'].includes(h.bar)?h.bar:'hp',alpha:h.alpha,accent:h.accent,skin:h.skin||'normal',icons:h.icons||'line',items}
+ refreshHUD();saveHUD()
+}
+$('export62').onclick=async()=>{try{if(await api('savePreset',{json:JSON.stringify({pulse:1,hud},null,2)}))$('msg62').textContent='Preset salvo.'}catch(e){$('msg62').textContent=e.message}}
+$('import62').onclick=async()=>{try{let s=await api('loadPreset');if(s){importHUD(s);$('msg62').textContent='Importado. Ctrl + Z desfaz.'}}catch(e){$('msg62').textContent=e.message}}
+$('example62').onclick=()=>{$('desk').scrollIntoView({block:'center'});frame().demoResult?.()}
+syncFeatures()
+
+const main64=$('hudEditor'), [top64,editor64]=main64.querySelectorAll(':scope > article')
+const row64=id=>$(id).closest('.tools')
+const first64=row64('design')
+const library64=document.createElement('details')
+library64.innerHTML='<summary>Meus presets</summary><div id="collection64"></div>'
+top64.insertBefore(library64,$('liveNote'))
+$('collection64').append(row64('name63'),row64('share62'))
+$('collection64').insertAdjacentHTML('beforeend','<small>Salvar agora cria uma cópia manual. O automático mantém suas edições sem substituir essa cópia. Com o automático desligado, a edição fica em rascunho até você salvar ou descartar.</small>')
+$('name63').placeholder='Nome para salvar ou renomear'
+const reset64=button('Restaurar original',()=>{
+ let id=hud.design
+ delete drafts64[id]
+ $('design').onchange({target:{value:id}})
+ $('libraryMsg').textContent='Original restaurado. Use Desfazer para voltar.'
+})
+reset64.id='reset64';row64('name63').append(reset64)
+$('share62').closest('label').title='Mostrar botões de arquivo'
+let help64=editor64.querySelector('details')
+help64.querySelector('summary').textContent='Como funcionam as métricas?'
+let profile64=row64('bar63')
+profile64.insertAdjacentHTML('beforeend','<label title="Só altera a demonstração, sem afetar a partida">Testar HP <input id="demoHP66" type="range" min="0" max="100" value="72"><output id="pct66">72%</output></label>')
+$('demoHP66').oninput=e=>{$('pct66').textContent=e.target.value+'%';update()}
+profile64.insertAdjacentHTML('afterbegin','<label>Acabamento<select id="theme66"><option value="classic">Original</option><option value="eclipse">Eclipse</option><option value="drive">Overdrive</option><option value="sakura">Sakura</option><option value="backstage">Backstage</option><option value="zen">Zen</option><option value="rival">Rival</option><option value="podium">Pódio</option><option value="mixtape">Mixtape</option><option value="focus">Foco</option><option value="circuit">Circuito</option><option value="surge">Ascensão</option><option value="glacier">Geleira</option><option value="relay">Estádio</option><option value="groove">Banda</option><option value="summit">Cume</option><option value="dawn">Aurora</option><option value="vertex">Vértice</option><option value="director">Diretor</option></select></label>')
+$('theme66').onchange=e=>{hud.theme=e.target.value;saveHUD();update()}
+first64.insertBefore($('undo'),$('toObs'))
+$('saved').style.cursor='pointer'
+$('saved').onclick=()=>{if(library.some(a=>a.id===hud.design))keepPreset('update');else library64.open=true}
+$('saved').title='Salvar preset ou abrir Meus presets'
+let nav64=document.createElement('div');nav64.id='nav64'
+editor64.prepend(nav64)
+const panels64={}
+function tab64(key){
+ for(let [id,box] of Object.entries(panels64)){
+ box.hidden=id!==key
+ $('tab64'+id).classList.toggle('on',id===key)
+ $('tab64'+id).setAttribute('aria-pressed',String(id===key))
+ }
+}
+for(let [id,title] of Object.entries({layers:'Camadas',position:'Posição',style:'Visual',live:'Exibição'})){
+ let b=button(title,()=>tab64(id));b.id='tab64'+id;nav64.append(b)
+ let box=document.createElement('div');panels64[id]=box;box.className='pane64';editor64.append(box)
+}
+let layerBox=panels64.layers
+layerBox.innerHTML='<div id="find64"><input type="search" placeholder="Buscar camada" aria-label="Buscar camada" id="search64"><select id="filter64" aria-label="Filtrar camadas"><option value="on">Ativas</option><option value="all">Todas</option><option value="map">Mapa</option><option value="score">Desempenho</option><option value="input">Controles</option><option value="user">Perfil</option></select></div><div id="desc64"></div>'
+layerBox.append($('layers'))
+let add64=button('+ Adicionar camada',()=>{$('filter64').value='all';$('search64').value='';filter64();$('search64').focus()})
+add64.id='add64';layerBox.append(add64)
+let category64={map:['intro','jukebox','song','tempo','beatmap','cover-art','strain','progress','forecast'],input:['drums','keys','taps','pace'],user:['broadcast','camframe','handframe','player','best','sidecard','ladder']}
+const fold64=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function filter64(){
+ let term=fold64($('search64').value.trim()),group=$('filter64').value,n=0
+ for(let [id,[name]] of Object.entries(catalog)){
+ if(id==='background')continue
+ let entry=$('v-'+id).parentNode
+ let cat=Object.keys(category64).find(k=>category64[k].includes(id))||'score'
+ let ok=term?fold64(name+' '+id).includes(term):group==='all'||group==='on'&&hud.items[id].on||cat===group
+ entry.hidden=!ok;if(ok)n++
+ }
+ $('desc64').textContent=n?n+' '+(n===1?'camada':'camadas')+' · Marque para exibir. Clique no nome para editar.':'Nenhuma camada encontrada.'
+ add64.hidden=group==='all'&&!term
+}
+$('search64').oninput=filter64
+$('filter64').onchange=()=>{$('search64').value='';filter64()}
+for(let id in catalog)if(id!=='background'){
+ let b=$('u-'+id),fn=b.onclick
+ b.onclick=e=>{fn(e);if(!multiple(e))tab64('position')}
+ $('v-'+id).setAttribute('aria-label','Exibir '+catalog[id][0])
+}
+panels64.position.innerHTML='<small>Selecione na prévia e arraste para mover. A alça no canto muda o tamanho.</small>'
+panels64.position.append($('inspector'),row64('multi'))
+let style64=panels64.style,live64=panels64.live
+style64.append(row64('hudSkin'),row64('colors62'),profile64)
+let info64=document.createElement('div');info64.className='tools'
+info64.append($('results62').parentNode,$('example62'),$('preview63'),$('state63'))
+live64.append(row64('idleHUD'),info64,row64('onlineProfile'),help64,editor64.querySelectorAll('details')[1])
+tab64('layers')
+
+panels64.live.insertAdjacentHTML('afterbegin','<label>Ranking público do osu!<select id="rank68"><option value="auto">Conforme o preset</option><option value="pp">Lista compacta · PP</option><option value="points">Disputa por pontos</option><option value="rotate">Rodízio</option><option value="fixed">Na camada · 5 líderes</option><option value="solo">Sempre · fonte avulsa</option><option value="off">Desativado</option></select></label>')
+$('rank68').value=localStorage.rank68||'auto'
+$('rank68').onchange=()=>{localStorage.rank68=$('rank68').value;update()}
+let board68={},cache68=new Map()
+function race69(list,score,active){
+ const firstBelow=active?list.findIndex(r=>r.points<score):list.length
+ const ahead=firstBelow<0?list.length:firstBelow
+ const position=ahead+1, target=list[ahead-1]
+ const start=Math.max(1,Math.min(ahead-1,list.length-3))
+ const rows=list.slice(0,1).concat(list.slice(start,start+3))
+ return {rows,position:active?position:0,score,goal:target?.points??null,goalName:target?.name,goalRank:ahead,total:list.length}
+}
+
+function ranking68(f,d,vertical=false){
+ let opt=$('rank68').value,beatmap=info.bid,mode=['osu','taiko','fruits','mania'][f?.mode??0],kind=f.lazer?'standard':'legacy',k=beatmap+'-'+mode+kind,now=Date.now()
+ if(!d.active||opt==='off'||(!hud.items.ladder.on&&!hud.items.duel.on&&!extras73.ladder&&!extras73.duel&&opt!=='solo')){board68={};return null}
+ if(!beatmap||!mode){board68={};return {msg:'Sem ranking disponível'}}
+ if(board68.k!==k||(now>board68.until&&(!d.active||!board68.list))){
+ let b=board68={k,start:now,until:now+300000},saved=cache68.get(k)
+ if(saved&&saved.until>now)Object.assign(b,saved)
+ else setTimeout(async()=>{
+ if(board68!==b)return
+ try{
+ b.list=(await api('leaders',{beatmap,mode,kind})).map((r,i)=>({...r,rank:i+1}))
+ if(cache68.size>=20)cache68.delete(cache68.keys().next().value)
+ cache68.set(k,{list:b.list,until:b.until})
+ }catch{b.msg='Ranking indisponível';b.until=Date.now()+60000}
+ if(board68===b)update()
+ },650)
+ }
+ let {list,msg,start}=board68
+ if(!list?.length)return {msg:msg||(list?'Sem resultados':'Buscando ranking…')}
+ let images=$('onlineProfile').checked
+
+ if(opt==='pp'||(['auto','solo'].includes(opt)&&(vertical?extras73.ladder?.pp:(hud.compact71||['vertex','director'].includes(hud.theme))))){
+ const sorted=board68.sorted??=list.filter(r=>Number.isFinite(r.pp)).sort((a,b)=>b.pp-a.pp).map((r,i)=>({...r,rank:i+1}))
+ if(!sorted.length)return {msg:'Sem PP publicado'}
+ let n=Number.isFinite(d.pp)?d.pp:0,idx=sorted.findIndex(r=>r.pp<n)
+ if(idx<0)idx=sorted.length
+ let start=Math.max(0,Math.min(idx-6,sorted.length-7)),target=sorted[idx-1]
+ return {compact:true,images,key:k+'pp',rows:sorted.slice(start,start+7).map(r=>d.classic&&d.basic?{...r,points:score71(r.points,f.mode,d.basic)}:r),position:idx+1,total:sorted.length,score:n,goal:target?.pp??null,goalName:target?.name,goalRank:idx,leader:sorted[0].pp}
+ }
+ if(d.classic&&d.basic){
+ if(board68.scale!==d.basic){board68.scale=d.basic;board68.display=list.map(r=>({...r,points:score71(r.points,f.mode,d.basic)}))}
+ list=board68.display
+ }
+ let score=d.score
+ let race=race69(list,score,d.active)
+ let base={...race,images,key:k,standard:false}
+ if(opt==='auto'||opt==='solo'||opt==='points')return {...base,race:true}
+ let page=opt==='fixed'?0:Math.floor((now-start)/8000)%Math.ceil(list.length/5)
+ return {...base,rows:list.slice(page*5,page*5+5),page}
+}
+
+const picker70=$('gallery70'),search70=$('search70'),grid70=$('grid70')
+let category70='Todos',page70=0
+const stars70=new Set(JSON.parse(localStorage.stars70||'[]'))
+function drawGallery70(){
+ const groups={'Laterais':[4,5,18,19,20,21,22,23,24,27,29,30],'Live':[2,7,12,15,16,21,22,31],'Replay':[9,10,13,14,17,20,25,27,29,30,31],'Música':[9,14,20,26,28]}
+ const needle=fold64(search70.value.trim())
+ let items=Array.from($('design').options).filter(o=>!o.disabled).map(o=>{
+ let id=o.value,own=library.find(x=>x.id===id)
+ let layout=String(hud.design)===id?hud:own?(localStorage['draft66.'+id]?JSON.parse(localStorage['draft66.'+id]):own.hud):drafts64[id]||{items:arrangement(+id),studio:['12','16'].includes(id),mirror:id==='16'}
+ let enabled=Object.keys(layout.items).filter(k=>layout.items[k].on&&catalog[k])
+ const tags=['Todos',...(stars70.has(id)?['★ Favoritos']:[]),...(own?['Meus']:[]),...Object.keys(groups).filter(g=>groups[g].includes(+id)),...(enabled.includes('ladder')?['Top 50']:[])]
+ return {id,layout,enabled,tags,name:o.text}
+ }).filter(x=>x.tags.includes(category70)&&fold64([x.name,...x.tags,...x.enabled.map(k=>catalog[k][0])].join(' ')).includes(needle))
+ items.sort((a,b)=>Number(stars70.has(b.id))-Number(stars70.has(a.id)))
+ const count=Math.max(1,Math.ceil(items.length/8))
+ page70=Math.min(page70,count-1)
+ $('before70').disabled=!page70;$('after70').disabled=page70+1>=count
+ $('status70').textContent=items.length+' presets   ·   '+(page70+1)+' / '+count
+ grid70.replaceChildren()
+ if(!items.length)grid70.textContent=category70==='★ Favoritos'?'Clique na estrela de um preset para guardar aqui.':'Nenhum preset encontrado.'
+ for(let {id,layout,enabled,name} of items.slice(page70*8,page70*8+8)){
+ let cell=document.createElement('div'),b=button('',()=>{picker70.close();$('design').value=id;$('design').onchange({target:$('design')})})
+ b.title=name;b.className='card70';b.setAttribute('aria-pressed',String(String(hud.design)===id))
+ let map=document.createElement('div');map.className='map70'
+ function slot(x,y,w,h,color){
+ const r=document.createElement('span')
+ Object.assign(r.style,{left:x/19.2+'%',top:y/10.8+'%',width:w/19.2+'%',height:h/10.8+'%',background:color})
+ map.append(r)
+ }
+ if(layout.studio)for(let [x,y,w,h] of Object.values(slots66(layout)))slot(x,y,w,h,'#434e68')
+ for(let k of enabled){
+ if(k==='background')continue
+ let {x,y,s}=layout.items[k], [,w,h]=catalog[k]
+ slot(x,y,w*s,h*s,['ladder','duel'].includes(k)?'#ffd07d':['sidecard','player','song','jukebox','beatmap'].includes(k)?layout.accent||'#6fe1ff':'#b1bcd3')
+ }
+ let caption=document.createElement('div');caption.textContent=name;b.append(map,caption)
+ let star=button(stars70.has(id)?'★':'☆',()=>{if(stars70.has(id))stars70.delete(id);else stars70.add(id);localStorage.stars70=JSON.stringify([...stars70]);drawGallery70()})
+ star.title=stars70.has(id)?'Remover dos favoritos':'Adicionar aos favoritos';star.className='star70';star.setAttribute('aria-label',star.title+' · '+name)
+ cell.append(b,star);grid70.append(cell)
+ }
+}
+for(let title of ['Todos','★ Favoritos','Meus','Top 50','Laterais','Live','Replay','Música']){
+ let b=button(title,()=>{category70=title;page70=0;for(let item of $('tabs70').children)item.classList.toggle('on70',item===b);drawGallery70()})
+ b.classList.toggle('on70',title===category70);$('tabs70').append(b)
+}
+$('pick70').onclick=()=>{
+ search70.value='';page70=0;picker70.showModal();drawGallery70();search70.focus()
+}
+$('close70').onclick=()=>picker70.close()
+$('before70').onclick=()=>{page70--;drawGallery70()}
+$('after70').onclick=()=>{page70++;drawGallery70()}
+search70.oninput=()=>{page70=0;drawGallery70()}
+picker70.onkeydown=e=>{
+ if(e.key==='Enter'&&e.target===search70){e.preventDefault();grid70.querySelector('button')?.click()}
+ if(e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();$(e.key==='PageDown'?'after70':'before70').click()}
+}
+picker70.onclick=e=>{if(e.target===picker70&&e.target.getBoundingClientRect().top>e.clientY)picker70.close()}
+
+live64.insertAdjacentHTML('afterbegin','<label>Placar do lazer<select id="score71"><option value="auto">Seguir o jogo</option><option value="classic">Clássico</option><option value="modern">Moderno</option></select></label><small id="scale71"></small><label>Prévia no editor<select id="rate71"><option value="100">Econômica · 10 FPS</option><option value="50">Equilibrada · 20 FPS</option><option value="0">Todas as atualizações</option></select></label><small>O limite da prévia não altera o OBS nem a leitura das teclas.</small>')
+for(let id of ['score71','rate71']){
+ $(id).value=localStorage[id]||(id==='score71'?'auto':'50')
+ $(id).onchange=()=>{localStorage[id]=$(id).value;update()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
+let mix71=$('mix71'),creating71=false,page71=0,chosen71=new Map(),sheet71
+let open71=button('＋ Galeria de componentes',()=>start71(false));open71.id='open71';layerBox.prepend(open71)
+$('blank71').onclick=()=>start71(true)
+$('blankOBS71').onclick=()=>{$('wide').click();start71(true)}
+$('cancel71').onclick=()=>mix71.close()
+mix71.onclose=()=>{sheet71?.remove();sheet71=null}
+function start71(create,vertical=false){
+ mixing73=vertical
+ creating71=create;page71=0;chosen71.clear()
+ $('title71').textContent=vertical?'Componentes verticais':create?'Novo HUD horizontal':'Galeria de componentes'
+ $('name71').hidden=!create;$('name71').value='';$('find71').value=''
+ $('source71').replaceChildren(new Option('Todos os presets',''))
+ for(let option of $('design').options)if(!option.disabled)$('source71').append(new Option(option.text,option.value))
+ $('ok71').textContent=create?'Criar HUD':'Adicionar'
+ mix71.showModal()
+ sheet71=document.createElement('iframe');sheet71.title='Amostras';sheet71.tabIndex=-1
+ sheet71.onload=()=>{if(mix71.open)show71()}
+ sheet71.src='/hud.html';$('shelf71').prepend(sheet71);show71()
+ $(create?'name71':'find71').focus()
+}
+function show71(){
+ let source=$('source71').value,own=library.find(a=>a.id===source)
+ let pieces=source?(own?own.hud.items:arrangement(+source)):null
+ let all=Array.from(new Set(['player','sidecard','song','keys','pp','ladder','timing','combo','beatmap','taps','pace','drums',...Object.keys(catalog)])).filter(k=>k!=='background'&&(!pieces||pieces[k]?.on)&&fold64(catalog[k][0]+' '+k).includes(fold64($('find71').value.trim())))
+ let pages=Math.max(1,Math.ceil(all.length/6));page71=Math.max(0,Math.min(page71,pages-1))
+ $('page71').textContent=(page71+1)+' / '+pages
+ $('next71').disabled=page71>=pages-1;$('prev71').disabled=!page71
+ let group=all.slice(page71*6,page71*6+6),tiles=$('tiles71')
+ tiles.replaceChildren()
+ let items=arrangement(0)
+ for(let p of Object.values(items))p.on=false
+ group.forEach((id,i)=>{
+ let [,w,h]=catalog[id],s=Math.min(562/w,355/h,1.65)
+ items[id]={on:true,s,x:i%3*640+(640-w*s)/2,y:Math.floor(i/3)*540+(440-h*s)/2}
+ let active=mixing73?!!extras73[id]:!creating71&&hud.items[id]?.on
+ let b=button(catalog[id][0]+(active?' · no HUD':''),()=>{
+ if(chosen71.has(id))chosen71.delete(id)
+ else chosen71.set(id,{...((pieces||arrangement(0))[id]),on:true,source})
+ b.setAttribute('aria-pressed',String(chosen71.has(id)));count71()
+ })
+ b.disabled=!!active;b.setAttribute('aria-pressed',String(!!active||chosen71.has(id)));tiles.append(b)
+ })
+ function count71(){$('msg71').textContent=all.length?chosen71.size+' selecionados':'Nenhum componente encontrado';$('ok71').disabled=!creating71&&!chosen71.size}
+ count71()
+ const w=sheet71?.contentWindow
+ if(!w?.paintHUD)return
+ let sample=testData({hud:{...hud,items,studio:false,theme:creating71?'classic':hud.theme},cfg:{...cfg,visible:[0,1],labels:['K1','K2']},title:'Afterglow',artist:'Luna',pic:null})
+ sample.ladder={example:true,compact:['29','30','31'].includes(source)||!!own?.hud.compact71}
+ w.fit();w.paintHUD(sample)
+}
+$('find71').oninput=$('source71').onchange=()=>{page71=0;show71()}
+$('prev71').onclick=()=>{page71--;show71()}
+$('next71').onclick=()=>{page71++;show71()}
+function place71(items,id,p){
+ const link={broadcast:'player',player:'broadcast',timing:'finishline',finishline:'timing'}[id]
+ if(link&&items[link]?.on){
+ let pair=items[link],width=catalog[link][1]*pair.s,s=id==='player'?pair.s*1.08:id==='broadcast'?pair.s/1.08:pair.s
+ let x=pair.x+(width-catalog[id][1]*s)/2,y=pair.y+(id==='player'?-8:id==='broadcast'?8:0)*s
+ if(x>=0&&y>=0&&x+catalog[id][1]*s<=1920&&y+catalog[id][2]*s<=1080)return {x,y,s,on:true}
+ }
+ let [,w,h]=catalog[id],gap=10
+ function clear(x,y,s){
+ if(x<0||y<0||x+w*s>1920||y+h*s>1080)return false
+ return Object.entries(items).every(([k,v])=>!v.on||k==='background'||x+w*s+gap<=v.x||y+h*s+gap<=v.y||v.x+catalog[k][1]*v.s+gap<=x||v.y+catalog[k][2]*v.s+gap<=y)
+ }
+ if(clear(p.x,p.y,p.s))return p
+ for(let ratio of [1,.85,.65,.5]){
+ let s=Math.max(.25,p.s*ratio)
+ for(let y=18;y<=1062-h*s;y+=24)for(let x of [18,1902-w*s,Math.round(960-w*s/2)])if(clear(x,y,s))return {x,y,s,on:true}
+ for(let x=24;x<=1896-w*s;x+=60)for(let y of [18,1062-h*s])if(clear(x,y,s))return {x,y,s,on:true}
+ }
+ return null
+}
+$('ok71').onclick=()=>{
+ if(mixing73){addPieces73();return}
+ let name=$('name71').value.trim()
+ if(creating71&&(!name||library.some(a=>fold64(a.name)===fold64(name)))){$('msg71').textContent=name?'Nome já usado.':'Digite um nome.';$('name71').focus();return}
+ let next=creating71?{design:'user-'+crypto.randomUUID(),theme:'classic',accent:'#77dffa',alpha:88,skin:'normal',icons:'line',bar:'hp',items:arrangement(0),studio:false,mirror:false}:structuredClone(hud)
+ if(creating71)for(let p of Object.values(next.items))p.on=false
+ for(let [id,p] of chosen71){
+ let {source,...layout}=p
+ if(id==='ladder')next.compact71=['29','30','31'].includes(source)||!!library.find(a=>a.id===source)?.hud.compact71
+ let dest=place71(next.items,id,layout)
+ if(!dest){$('msg71').textContent='Sem espaço para '+catalog[id][0]+'. Remova uma peça.';return}
+ next.items[id]=dest
+ }
+ if(creating71&&!persistLibrary([...library,{id:next.design,name,hud:structuredClone(next)}])){$('msg71').textContent='Não foi possível salvar.';return}
+ hud=next;mix71.close();$('filter64').value='on';$('search64').value='';tab64('layers');refreshHUD();saveHUD()
+ setSelection([...chosen71.keys()]);$('format').value='horizontal';syncFormat()
+}
+
+const split72=document.createElement('div')
+split72.id='split72';split72.tabIndex=0;split72.setAttribute('role','separator');split72.setAttribute('aria-orientation','vertical')
+split72.title='Arraste para ajustar a lateral. Clique duas vezes para voltar ao automático.'
+main64.insertBefore(split72,editor64)
+function width72(px){
+ if(px){px=Math.min(560,Math.max(330,px));main64.style.setProperty('--panel72',px+'px');split72.setAttribute('aria-valuenow',px);localStorage.panel72=px}
+ else {main64.style.removeProperty('--panel72');localStorage.removeItem('panel72')}
+}
+if(+localStorage.panel72)width72(+localStorage.panel72)
+split72.onpointerdown=e=>{e.preventDefault();split72.setPointerCapture(e.pointerId)}
+split72.onpointermove=e=>{if(split72.hasPointerCapture(e.pointerId))width72(Math.round(main64.getBoundingClientRect().right-e.clientX-9))}
+split72.ondblclick=()=>width72(0)
+split72.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.stopPropagation();e.preventDefault();width72(editor64.offsetWidth+(e.key==='ArrowRight'?-20:20))}}
+let expand72=button('Ampliar prévia',()=>{
+ let big=main64.classList.toggle('big72')
+ expand72.textContent=big?'Mostrar controles':'Ampliar prévia'
+ expand72.setAttribute('aria-pressed',String(big));frame().fit?.()
+})
+expand72.id='expand72';$('sim').after(expand72)
+new ResizeObserver(()=>{if(!main64.hidden)frame().fit?.()}).observe($('desk'))
+$('guide72').onchange=()=>{localStorage.guides72=$('guide72').checked?'1':'0';update()}
+$('guide72').checked=localStorage.guides72==='1'
+for(let id of ['vMode72','vHP72','vReserve72','vAuto72','vIdentity72','vKeys72']){
+ $(id).oninput=()=>{
+ if(!id73.startsWith('user-'))localStorage['v72.'+preset]=JSON.stringify(read72())
+ layout()
+ }
+}
+load72()
+
+const moments73=JSON.parse(localStorage.moments73||'[]')
+function renderMoments73(){
+ $('moments73').replaceChildren()
+ for(let m of moments73.slice(0,30)){
+ let el=document.createElement('div')
+ el.textContent=m.when+' · '+m.kind+' · '+m.at+' · '+m.title
+ $('moments73').append(el)
+ }
+}
+function mark73(kind,title,ms){
+ let t=Math.floor(Math.max(0,ms||0)/1000)
+ moments73.unshift({when:new Date().toLocaleString('pt-BR'),kind,title,at:Math.floor(t/60)+':'+String(t%60).padStart(2,'0')})
+ moments73.length=Math.min(30,moments73.length)
+ try{localStorage.moments73=JSON.stringify(moments73);renderMoments73();$('clipMsg73').textContent='Momento marcado neste PC.'}catch{$('clipMsg73').textContent='Não foi possível salvar o marcador.'}
+}
+$('autoMark73').checked=localStorage.autoMark73==='1'
+$('autoMark73').onchange=()=>localStorage.autoMark73=$('autoMark73').checked?'1':'0'
+$('mark73').onclick=()=>{
+ if(!frameData?.play){$('clipMsg73').textContent='Inicie uma partida ou replay.';return}
+ mark73('Manual',info.title,frameData.current)
+}
+$('buffer73').onclick=async()=>{
+ let msg=$('clipMsg73')
+ if(!obsSocket||$('pick').hidden){msg.textContent='Conecte o OBS na aba OBS.';return}
+ try{
+ if(!(await rpc('GetReplayBufferStatus')).outputActive){msg.textContent='Ative o buffer de replay no OBS.';return}
+ await rpc('SaveReplayBuffer');msg.textContent='Pedido de gravação enviado ao buffer do OBS.'
+ }catch(e){msg.textContent=e.message}
+}
+renderMoments73()
+let canvases73=[]
+async function targets73(){
+ const e=$('obsCanvas73'),before=e.value
+ e.replaceChildren(new Option('Principal',''))
+ try{
+ canvases73=(await rpc('GetCanvasList')).canvases.filter(x=>!x.canvasFlags?.MAIN&&x.canvasUuid&&x.canvasVideoSettings?.baseWidth>0&&x.canvasVideoSettings?.baseHeight>0)
+ for(let c of canvases73)e.append(new Option(c.canvasName+' · '+c.canvasVideoSettings.baseWidth+' × '+c.canvasVideoSettings.baseHeight,c.canvasUuid))
+ }catch{canvases73=[]}
+ if(canvases73.some(c=>c.canvasUuid===before))e.value=before
+ $('canvasRow73').hidden=!canvases73.length
+}
+async function canvas73(){
+ const id=$('obsCanvas73').value
+ if(!id)return rpc('GetVideoSettings')
+ const target=(await rpc('GetCanvasList')).canvases.find(x=>x.canvasUuid===id)
+ if(!target?.canvasVideoSettings?.baseWidth)throw Error('Canvas indisponível. Reconecte o OBS.')
+ return target.canvasVideoSettings
+}
+$('obsCanvas73').onchange=()=>{$('apply').textContent='Criar cena no OBS';$('checkMsg73').textContent=''}
+$('obsCheck73').onclick=async()=>{
+ const wide=$('format').value==='horizontal',out=$('checkMsg73')
+ let notes=[live?'✓ Jogo detectado':'• Abra o jogo para verificar os dados.']
+ if(!wide){
+ const a=rects73.game73,b=rects73.camera73
+ if(b&&b.x<a.x+a.w&&b.x+b.w>a.x&&b.y<a.y+a.h&&b.y+b.h>a.y)notes.push('• Câmera sobre o jogo. Confira a sobreposição.')
+ if($('vReserve72').checked&&Object.values(rects73).some(r=>r.y+r.h>1676))notes.push('• Há uma camada na área de legendas.')
+ }
+ if(!obsSocket||$('pick').hidden)notes.push('• OBS desconectado. A verificação das fontes depende do WebSocket.')
+ else try{
+ let target=await canvas73(),w=target.baseWidth,h=target.baseHeight
+ notes.push((Math.abs(w/h-(wide?16/9:9/16))<.01?'✓ Proporção correta':'• Proporção diferente da cena')+' · '+w+' × '+h)
+ let inputs=(await rpc('GetInputList')).inputs.map(x=>x.inputName)
+ if(!inputs.includes($('gameSource').value))notes.push('• Selecione a captura de jogo.')
+ if(!wide&&cfg.boxes[1]&&!inputs.includes($('camSource').value))notes.push('• Câmera reservada sem fonte.')
+ if(session&&session.format===$('format').value&&session.canvasId===$('obsCanvas73').value){
+ const list=(await rpc('GetSceneItemList',{sceneName:session.name,...(session.canvasId?{canvasUuid:session.canvasId}:{})})).sceneItems
+ for(let i=0;i<session.ids.length;i++){
+ let o=list.find(x=>x.sceneItemId===session.ids[i]&&x.sourceName===session.names[i])
+ if(!o||!o.sceneItemEnabled)notes.push('• Fonte ausente ou oculta · '+session.names[i])
+ else if(session.transforms?.[i]&&['positionX','positionY','boundsWidth','boundsHeight'].some(k=>Math.abs(o.sceneItemTransform?.[k]-session.transforms[i][k])>2))notes.push('• Posição mudou · '+session.names[i])
+ }
+ if(!wide&&session.layout73!==JSON.stringify(cfg.boxes))notes.push('• Reaplique o layout para atualizar as capturas.')
+ else notes.push('✓ Cena consultada · '+session.name)
+ }else notes.push('• Monte uma cena nesta sessão para verificar as posições no OBS.')
+ }catch(e){notes.push('• '+e.message)}
+ out.textContent=notes.join('\n')
+}
+
+let import73
+function checkData73(input){
+ const d=input?.data
+ if(input?.pulseVertical!==1||!d||!Number.isInteger(d.preset)||!designs[d.preset]||typeof input.name!=='string'||!input.name.trim()||input.name.length>54)throw Error('Arquivo vertical inválido')
+ let fields={}
+ for(let id of field73){
+ let el=$(id),v=d.fields?.[id]
+ if(el.type==='checkbox'?typeof v!=='boolean':typeof v!=='string'||v.length>54)throw Error('Opção inválida')
+ if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))throw Error('Estilo inválido')
+ if(el.type==='range'&&(!Number.isFinite(+v)||+v<0||+v>+(el.max||100)))throw Error('Ajuste inválido')
+ if(el.type==='color'&&!/^#[0-9a-f]{6}$/i.test(v))throw Error('Cor inválida')
+ fields[id]=v
+ }
+ const clean={preset:d.preset,fields,manual:{},extra:{}}
+ for(let section of ['manual','extra'])for(let [k,r] of Object.entries(d[section]||{})){
+ if(!Object.hasOwn(section==='manual'?defaults73:catalog,k)||k==='background'||![r?.x,r?.y,r?.w].every(Number.isInteger)||r.w<1||r.w>1080||r.x<0||r.x+r.w>1080||r.y<0||r.y>=1920)throw Error('Posição inválida')
+ let h=section==='extra'?Math.ceil(catalog[k][2]*r.w/catalog[k][1]):1
+ if(h+r.y>1920)throw Error('Camada fora da cena')
+ clean[section][k]={x:r.x,y:r.y,w:r.w,pp:r.pp===true}
+ }
+ return {name:input.name.trim(),data:clean}
+}
+const handles73=$('handles73')
+handles73.onpointerdown=e=>{
+ let k=e.target.closest('[data-layer]')?.dataset.layer
+ if(!k){select73(null);return}
+ e.preventDefault()
+ if(e.ctrlKey||e.shiftKey){select73(k,true);return}
+ if(!sel73.includes(k))select73(k,false)
+ handles73.setPointerCapture(e.pointerId)
+ drag73={...snapshot73(),x:e.clientX,y:e.clientY,size:e.target.tagName==='I',f:1080/handles73.getBoundingClientRect().width}
+}
+handles73.onpointermove=e=>{
+ if(!drag73||!handles73.hasPointerCapture(e.pointerId))return
+ let q=drag73,b=q.box,dx=(e.clientX-q.x)*q.f,dy=(e.clientY-q.y)*q.f
+ if(q.size)transform73(q,b.x,b.y,b.w+(dx*b.w+dy*b.h)*b.w/(b.w*b.w+b.h*b.h))
+ else transform73(q,b.x+dx,b.y+dy,b.w)
+}
+handles73.onlostpointercapture=()=>{drag73=null;write73()}
+for(let id of ['x73','y73','w73','cx73','cy73']){
+ let fn=()=>{
+ let snap=snapshot73(),b=snap.box
+ if(!b)return
+ transform73(snap,id==='cx73'?(1080-b.w)/2:+$('x73').value,id==='cy73'?(1920-b.h)/2:+$('y73').value,+$('w73').value)
+ }
+ if(id.startsWith('c'))$(id).onclick=fn;else $(id).onchange=fn
+}
+$('reset73').onclick=()=>{
+ for(let k of sel73){
+ if(defaults73[k])delete manual73[k]
+ else{let free={...rects73};delete free[k];let p=place73(k,free);if(p)Object.assign(extras73[k],p)}
+ }
+ layout()
+}
+$('minus73').onclick=()=>{
+ for(let k of sel73){
+ if(k==='camera73')$('cam').checked=false
+ if(k==='buttons73')$('vKeys72').checked=false
+ if(k==='stats73'){$('vMode72').value='off';$('vHP72').checked=false}
+ if(k==='track73')$('music').checked=false
+ delete extras73[k];delete manual73[k]
+ }
+ sel73=[];layout()
+}
+$('flow73').onclick=()=>{
+ let old=capture73();loading73=true;manual73={};extras73={};layout()
+ let placed={...rects73}
+ for(let [k,item] of Object.entries(old.extra)){
+ let r=place73(k,placed)
+ if(!r){load73(old);loading73=false;layout();$('note73').textContent='Sem espaço para reorganizar. Reduza o número de camadas.';return}
+ placed[k]=extras73[k]={...item,...r}
+ }
+ loading73=false;layout()
+}
+$('camera73').onclick=()=>{$('cam').click();if(rects73.camera73)select73('camera73')}
+$('theme73').innerHTML=$('theme66').innerHTML
+$('bar73').innerHTML=$('bar63').innerHTML
+$('theme73').onchange=$('bar73').onchange=()=>layout()
+$('pieces73').onclick=()=>start71(false,true)
+for(let k of ['layers','style','clips'])$(k+'73').onclick=()=>tab73(k)
+for(let k of ['new','copy','rename'])$(k+'73').onclick=()=>openName73(k)
+$('nameCancel73').onclick=()=>$('nameBox73').close()
+$('nameOK73').onclick=submit73
+$('nameField73').onkeydown=e=>{if(e.key==='Enter')submit73()}
+$('pres73').onchange=e=>switch73(e.target.value)
+$('save73').onclick=()=>{master73.items[id73].backup=capture73();if(save73())$('saved73').textContent='Cópia salva';menu73()}
+$('restore73').onclick=()=>{let d=master73.items[id73].backup;if(d){sel73=[];load73(d);layout()}}
+$('remove73').onclick=()=>{
+ if(id73.startsWith('user-')&&confirm('Excluir o preset “'+master73.items[id73].name+'”?')){delete master73.items[id73];switch73('base'+preset)}
+}
+$('undo73').onclick=()=>{
+ if(!undo73.length)return
+ let data=undo73.pop();loading73=true;sel73=[];load73(data);layout();loading73=false
+ master73.items[id73].data=data;save73();menu73()
+}
+$('export73').onclick=async()=>{
+ try{if(await api('savePreset',{json:JSON.stringify({pulseVertical:1,name:master73.items[id73].name,data:capture73()})}))$('saved73').textContent='JSON exportado'}
+ catch(e){$('saved73').textContent=e.message}
+}
+$('import73').onclick=async()=>{
+ try{let data=await api('loadPreset');if(data){import73=checkData73(JSON.parse(data));openName73('import')}}
+ catch(e){$('saved73').textContent='Confira o JSON vertical.'}
+}
+window.addEventListener('keydown',e=>{
+ if($('editor').hidden||document.querySelector('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
+ if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo73').click();return}
+ if(e.key==='Escape')select73(null)
+ if(!sel73.length)return
+ let delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(delta){e.preventDefault();let q=snapshot73(),b=q.box,m=e.shiftKey?10:1;transform73(q,b.x+delta[0]*m,b.y+delta[1]*m,b.w)}
+})
+if(master73.items[id73])load73(master73.items[id73].data)
+loading73=false;tab73('layers')
+
+initial=false;layout();menu73();refreshHUD();saveHUD();connect()
+</script><style>
+#beta74{color:#ff92ba;background:#2d1c2b;border:1px solid #5b334a;padding:7px 12px}
+#intro74{width:min(515px,94vw);max-height:90vh;overflow:auto;border:1px solid #393949;border-radius:20px;padding:24px;background:radial-gradient(ellipse at top right,#352032,transparent 48%),#151721;color:white}
+#intro74::backdrop{background:#060812cc}
+#intro74 h2{font-size:24px;margin:10px 0}
+#intro74 p{color:#c1c6d9;line-height:1.45;margin:9px 0 14px}
+#intro74 .pair74{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#intro74 .pair74 button{flex:1}
+#intro74 button{font-size:13px}
+#intro74 small{color:#62daed;display:block;margin:10px 0;line-height:1.5}
+#intro74 details{border-top:1px solid #38394b;margin:18px 0;padding-top:12px}
+#intro74 summary{cursor:pointer;color:#ff94be}
+#intro74 .hot74{background:#ff83b5;color:#181320}
+</style>
+<dialog id="intro74">
+<div style="color:#ff92ba;font-weight:700">◉　PULSE　 /　 7.4 BETA</div>
+<h2>Monte seu primeiro HUD</h2>
+<p>Abra o osu! e escolha o formato. Você pode editar com dados de exemplo enquanto o jogo estiver fechado.</p>
+<small id="detect74">Verificando o jogo…</small>
+<div class="pair74"><button data-go="edit" class="hot74">Vertical · 9∶16</button><button data-go="wide">Horizontal · 16∶9</button><button data-go="obsTab">Configurar OBS</button></div>
+<details><summary>Jogo e atualizações</summary>
+<p>O lazer usa o armazenamento do jogo aberto. No stable, escolha Songs se a detecção falhar.</p>
+<button id="pick74">Selecionar Songs</button>
+<p id="update74"></p><button id="change74">Escolher pasta</button> <button id="clear74">Desativar</button></details>
+<p>Encontrou um problema? O diagnóstico registra versões, memória e estado das conexões, sem nomes, caminhos ou senhas. Nada é enviado automaticamente.</p>
+<small id="msg74" role="status"></small>
+<div class="pair74"><button id="diag74">Exportar diagnóstico</button><button id="done74">Fechar</button></div>
+</dialog>
+<script>
+let fault74=false
+window.addEventListener('error',()=>fault74=true)
+window.addEventListener('unhandledrejection',()=>fault74=true)
+function show74(d){
+ $('detect74').textContent='Stable · '+(d.stable?'Songs encontrada':'Songs não encontrada')+'　/　Lazer · '+(d.lazer?'detectado':'abra o jogo para detectar')
+ $('change74').disabled=!d.installed
+ $('clear74').hidden=!d.updates
+ $('update74').textContent=d.installed?(d.updates?'Ativadas. ':'Desativadas. ')+'Ao abrir pelo atalho, o Pulse procura Pulse.pulse na pasta local escolhida e instala versões mais novas com assinatura válida. Use uma pasta sincronizada para receber pacotes.':'Use o instalador e abra pelo atalho para atualizar por pasta.'
+}
+async function open74(){
+ $('msg74').textContent=''
+ $('intro74').showModal()
+ try{show74(await api('check74'))}catch(e){$('msg74').textContent=String(e)}
+}
+$('beta74').onclick=open74
+$('intro74').onclose=()=>localStorage.welcome74='1'
+$('done74').onclick=()=>$('intro74').close()
+for(let b of document.querySelectorAll('[data-go]'))b.onclick=()=>{$('intro74').close();$(b.dataset.go).click()}
+for(let key of ['change74','clear74','diag74','pick74'])$(key).onclick=async()=>{
+ let msg=$('msg74');msg.textContent=''
+ try{
+ if(key==='diag74'){
+ if(await api(key,{game:!!live,replay:!!frameData?.replay,pp:!!rosu,obs:!!obsSocket&&!$('pick').hidden,fault:fault74}))msg.textContent='Diagnóstico salvo neste computador.'
+ }else if(key==='pick74'){
+ let v=await api('choose')
+ if(v){if(!/[\\/]Songs[\\/]?$/i.test(v))throw Error('Selecione a pasta Songs.');$('folder').value=v;$('folder').oninput();await api('folder',{folder:v});show74(await api('check74'))}
+ }else{let d=await api(key);if(d)show74(d)}
+ }catch(e){msg.textContent=String(e)}
+}
+</script>
+</html>
+
+
+
+

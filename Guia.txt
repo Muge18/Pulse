@@ -1,0 +1,247 @@
+Pulse 7.4 Beta • Windows x64
+Feche o Pulse anterior e abra Pulse-7.4-Setup.exe. O instalador cria o atalho Pulse Beta para seu usuário. Requer WebView2 Runtime e .NET Framework 4.8. O .NET 8 já está incluído.
+O aplicativo lê dados do processo do osu! para o HUD. Para testar, abra o jogo e escolha um formato. Clique em 7.4 Beta para reabrir a ajuda, selecionar Songs ou salvar o diagnóstico. Compartilhe o arquivo de diagnóstico só depois de conferir.
+Atualização opcional por pasta — escolha uma pasta local sincronizada em 7.4 Beta → Jogo e atualizações. O autor deve colocar nela o pacote assinado Pulse.pulse. Abra o atalho Pulse Beta para aplicar uma versão posterior. Não há servidor de atualizações. Para atualizar manualmente, feche o aplicativo e execute o novo instalador.
+Desinstale em Aplicativos instalados → Pulse Beta. As preferências permanecem em %LOCALAPPDATA%\PulseStudio.
+Guia do editor • Windows x64 • osu!stable e osu!lazer
+
+Feche a versão anterior e abra Pulse.exe. Atualize a fonte de navegador no OBS. Use http://127.0.0.1:27419/horizontal em 1920 × 1080.
+
+Vertical → HUD vertical
+Clique em + Novo, dê um nome e comece com o jogo. Para aproveitar uma cena pronta, abra a cena e clique em Duplicar. Em Camadas, ative a câmera e use a galeria para pesquisar peças e combinar presets. Em Aparência, ajuste a música, a faixa, as teclas e o visual da cena.
+Arraste uma camada na prévia e use a alça para redimensionar. Shift ou Ctrl seleciona várias. Use as setas para ajustes finos ou preencha X, Y e largura em pixels. Jogo e câmera mantêm 16∶9. Reorganizar cena volta ao posicionamento automático.
+O Pulse salva as edições neste PC ao terminar o arraste ou mudar um controle. Salvar agora guarda uma cópia para restaurar mesmo depois de novas edições. Em Organizar e compartilhar, exporte o preset para guardar em outro PC ou importar depois.
+No OBS, use http://127.0.0.1:27419/overlay em 1080 × 1920. As áreas do jogo e da câmera são transparentes. Coloque as capturas abaixo do navegador. Monte ou reaplique pelo Pulse depois de mudar as capturas ou ajuste manualmente no OBS. Confira as fontes antes da live. Se o OBS listar outros canvas compatíveis, escolha o destino antes de montar a cena.
+Em Clipes, registre um momento manualmente ou ative os marcadores de FC e recordes locais. Os últimos 30 marcadores ficam no PC. Para salvar vídeo, conecte o OBS e ative o buffer de replay no OBS antes de usar o botão de gravação.
+
+Vertical → Vídeos e lives
+Sprint — Para clipes. A música aparece antes do jogo na composição. Abaixo da captura ficam combo, precisão, erros, HP e teclas. O rodapé livre é para legendas externas.
+Disco — Para vídeos com foco no beatmap. Mostra dificuldade, estrelas e BPM acima do jogo e capa circular abaixo. As teclas começam desligadas.
+Dupla — Para mostrar jogo e mãos, com barra de HP segmentada. A câmera é uma abertura transparente e precisa de uma fonte de vídeo no OBS.
+No ar — Para live com câmera acima do jogo e PP, combo e precisão no alto.
+As outras 12 cenas continuam em Cenas originais. Os ajustes de posição, câmera, música, aparência e faixa ficam salvos por cena. As configurações de detecção de teclas continuam compartilhadas.
+
+Marque Guias para conferir o espaço aproximado de topo, botões sociais e legendas. As guias só aparecem no editor e não reproduzem exatamente um aplicativo específico. Reservar rodapé deixa 244 px livres embaixo e 84 px no topo. Não cria legendas. Se faltar espaço, a câmera encolhe para preservar o jogo. Confira a posição embaixo da prévia. Se alterar a geometria de uma cena que já usa no OBS, ajuste a captura de jogo e a câmera pelas coordenadas ou reaplique a montagem. Se o canvas vertical não aparecer, posicione as fontes nele manualmente.
+
+Horizontal → Tamanho da prévia
+A largura acompanha a janela. Arraste a divisória entre a prévia e a lateral. Clique duas vezes na divisória para voltar ao tamanho automático. Ampliar prévia oculta a lateral e Mostrar controles restaura. Em janelas de até 1050 px, os controles passam para baixo da prévia.
+
+Horizontal → Novo HUD
+Digite o nome e crie com zero peças para começar em branco ou escolha componentes na galeria. As seleções ficam marcadas enquanto você muda de página, pesquisa ou filtra por preset. A galeria combina camadas e posições, com um acabamento geral por HUD. Cada tipo de camada pode entrar uma vez. A câmera é uma moldura para uma captura adicionada no OBS. O layout tenta preservar as coordenadas originais e procura outro espaço em caso de conflito. Se não couber, escolha menos peças ou reduza as que já estão no painel.
+
+Em Camadas → Galeria de componentes é possível adicionar peças depois. Camadas que já estão no HUD ficam desativadas na galeria. Desmarque no painel Camadas para retirar. Para alterar um preset de fábrica sem modificar seu rascunho, faça uma cópia em Meus presets antes de editar. Arraste o grupo ou clique numa peça para selecionar só ela.
+
+OBS
+A aba exibe apenas os dois endereços principais. Horizontal usa http://127.0.0.1:27419/horizontal em 1920 × 1080. Vertical usa http://127.0.0.1:27419/overlay em 1080 × 1920. Os endereços avulsos antigos continuam funcionando. O atalho Criar HUD do zero abre o editor horizontal. O editor vertical permanece separado.
+
+Horizontal → Exibição
+Em Placar do lazer, Seguir o jogo lê ScoreDisplayMode do game.ini. Se o lazer demorar para gravar a alteração, selecione manualmente Clássico ou Moderno. O Pulse usa as estatísticas do mapa e a pontuação padronizada para converter pontos do lazer. A escala do placar também se aplica à disputa por pontos. A classificação por PP continua ordenada por PP. Não altera o osu!stable. Pode haver divergência se não houver dados completos da dificuldade ou se a versão do jogo mudar.
+
+Prévia no editor
+Equilibrada limita a prévia a até 20 FPS. Econômica limita a até 10 FPS. Todas as atualizações acompanha cada pacote. A escolha só afeta a prévia local e não reduz a frequência de leitura dos botões ou de envio ao OBS. Alterações manuais do editor aparecem imediatamente.
+
+Galeria de presets
+No Horizontal, clique no nome do preset. São 8 miniaturas por página. Busque pelo nome ou por uma camada, filtre por categoria ou marque estrelas. Enter abre o primeiro resultado e Page Up e Page Down trocam a página. A estrela coloca o layout no início. Meus filtra os presets personalizados.
+
+Seleção de músicas
+A tabela e a meta somem fora das partidas e replays, inclusive nas fontes avulsas. Em Fora da partida, escolha Só dados do mapa para mostrar as camadas de música e estatísticas ativas. Mapa e gráfico acrescenta a dificuldade quando ativa. A prévia do editor continua mostrando a composição para permitir edição. Testar HUD no OBS exibe uma demonstração temporária.
+
+Vértice · Esquerda e Vértice · Direita
+Gráfico de mira e velocidade, lista lateral compacta, capa, placar, teclas e PP se FC.
+
+Diretor · Duas câmeras
+No OBS, posicione a fonte de navegador horizontal em 1920 × 1080 acima da captura do jogo e das câmeras. As molduras do Pulse são transparentes e podem ser deslocadas ou desativadas no editor.
+Câmera superior em X 1580 e Y 16 com 320 × 180.
+Câmera de mãos em X 1580 e Y 210 com 320 × 180.
+A ficha do mapa mostra AR, OD, CS e HP. Some nos primeiros acertos ou após 3,6 segundos de tempo de mapa. O rodapé mostra combo, UR, Hit Error e PP atual e estimado se FC.
+
+Ranking por PP
+Em Ranking público do osu!, use Conforme o preset. Vértice e Diretor usam PP. Os demais seguem a disputa por pontos. Lista compacta · PP força esse formato nos layouts com tabela. Até sete adversários aparecem com a tentativa destacada. O Pulse reordena por PP inteiro os resultados com PP disponível entre os até 50 recebidos por pontuação. A classificação é local, não equivale ao Top 100 nem a uma tabela oficial por PP. Os resultados sem PP ficam de fora. Os avatares usam a.ppy.sh e as bandeiras flagcdn.com com perfis online ativos. Na prévia de exemplo aparecem iniciais e códigos de país.
+
+Horizontal → Laterais
+18  Rival — Perfil e Bateria à esquerda, ranking abaixo e rastro de teclas à direita.
+19  Pódio — Avatar com anel de vida, ranking e placar à direita.
+20  Mixtape — Disco, teclas e perfil à esquerda, PP se FC e gráfico à direita.
+21  Foco — Lado esquerdo livre para câmera ou chat que você posiciona no OBS.
+22  Circuito — Ranking e faixa à esquerda, teclas, placar, gráfico e KPS à direita.
+O Hit Error fica no centro inferior. As cinco camadas novas também podem ser usadas em qualquer layout.
+A Bateria esvazia imediatamente ao chegar a zero e volta suavemente. O alerta é vermelho em 20% ou menos.
+
+Horizontal → Competição e música
+23  Ascensão — disputa e alvo na faixa esquerda, teclas com rastro na direita.
+24  Geleira — perfil, alvo, tabela e placar na direita.
+25  Estádio — perfil central e alvo acima do Hit Error.
+26  Banda — capa, música e desempenho no rodapé, alvo no topo.
+27  Cume — perfil central, alvo e tabela na esquerda, estatísticas na direita.
+28  Aurora — música central, PP, combo e teclas nas bordas. Sem consulta ao ranking por padrão.
+
+Ranking público do osu!
+No painel de live do editor horizontal, selecione Disputa por pontos. Ative Top 50 global ou Próxima posição em Camadas. O Circuito continua com a tabela. Para manter espaço livre, o alvo é opcional nele. Também há Rodízio, 5 líderes, Sempre para fontes avulsas e Desativado. Essa preferência é geral. 
+
+Na disputa por pontos, o líder oficial fica fixo. A tabela começa com os últimos do Top 50 e a tentativa atual destacada. 50+ significa que a partida ainda está fora do Top 50. É necessário superar a pontuação, empatar não basta. A seta conta as posições ganhas no recorte dos resultados carregados. Se passar o líder, a coroa identifica a referência oficial. O alvo indica os pontos necessários para a próxima ultrapassagem.
+
+As posições são simulações locais para jogar ou assistir a replays. Não verificam a elegibilidade de uma partida nem enviam pontuações. Um resultado anterior do mesmo jogador pode aparecer na disputa. A consulta usa até 50 resultados públicos da dificuldade e do modo em osu.ppy.sh. Stable usa a lista clássica. Lazer usa pontos padronizados mesmo quando o placar do jogo usa escala clássica. A tabela não muda de lista durante a partida. O cache dura cinco minutos. Avatares online usam a.ppy.sh. É preciso internet e um mapa com ID e resultados públicos. EXEMPLO identifica jogadores fictícios na prévia.
+
+Endereços antigos de fontes avulsas para compatibilidade
+http://127.0.0.1:27419/duel       394 × 94
+http://127.0.0.1:27419/sidecard   292 × 160
+http://127.0.0.1:27419/jukebox    292 × 216
+http://127.0.0.1:27419/splits     292 × 174
+http://127.0.0.1:27419/drums      158 × 230
+http://127.0.0.1:27419/ladder     292 × 426
+
+Em Horizontal → Visual → Barra do perfil, selecione HP central. A parte vazia fica escura. A vida recua até as bordas do avatar e fica vermelha em 20% ou menos. Atualize a fonte do navegador no OBS após trocar de versão.
+
+Pulse 6.7 • Windows x64 • osu!stable e osu!lazer
+
+Ao terminar a partida, encerre o Pulse antigo e execute o Pulse 7.3. Os dois usam a mesma porta. A URL vertical continua igual. Se uma fonte no OBS não reconectar, atualize a página dessa fonte. O painel usa o WebView2 do Windows. Mantenha o Pulse aberto durante o uso.
+
+Pulse 6.6
+Ao terminar a partida, feche a versão anterior, abra o novo executável e atualize as fontes do navegador no OBS. Os endereços continuam iguais.
+Em Horizontal → Meus presets, crie um preset com nome ou abra um que já existe. O salvamento automático vem ligado. Salvar agora guarda uma cópia manual independente das próximas edições automáticas. Restaurar cópia manual recupera esse ponto e permite Desfazer. Com o automático desligado, o Pulse guarda um rascunho separado ao trocar de preset ou fechar. Você pode salvar ou descartar esse rascunho. As configurações gerais do app e as fontes de vídeo do OBS não fazem parte da cópia.
+Cinco novas opções horizontais
+• Eclipse · Replay combina HP circular com gráfico, rastro e barra de tempo.
+• Overdrive · Ritmo destaca o histórico de cliques e o HP em segmentos.
+• Sakura · Live traz barra em lâmina e deixa a parte central livre.
+• Backstage · Live coloca a câmera, chat, inscrições e alertas à esquerda. Use a integração OBS para aplicar o novo posicionamento. Na montagem manual, o jogo começa em X 424 e Y 124, com 1472 × 828. Os quatro espaços começam em X 24 e usam as alturas e posições Y do Estúdio Live.
+• Zen · Replay mantém só os indicadores essenciais nas bordas.
+Em Visual selecione o acabamento e a barra separadamente. Ative a camada Perfil para ver o HP. Use Testar HP fora de uma partida para pré-visualizar a animação quando restam 20% ou menos. A prévia do editor é ilustrativa.
+O placar do lazer começa em zero antes dos primeiros acertos para evitar exibir a pontuação carregada junto com o replay.
+
+Recursos do 6.5
+Feche a versão antiga, inicie esta e atualize as fontes do navegador no OBS uma vez. Os endereços continuam iguais.
+No lazer a capa é verificada na entrada da partida usando o arquivo do mapa. As fontes do navegador descartam imagens antigas e mantêm a imagem atual em memória enquanto o mapa está na tela.
+O Pulse lê ScoreDisplayMode no arquivo game.ini da pasta padrão do lazer. No modo Classic converte a pontuação usando as estatísticas máximas disponíveis. Até elas chegarem, o placar pode estar na escala padronizada. Os recordes clássicos passam a ter um histórico separado. A pontuação do stable continua vindo diretamente do jogo.
+Fórmula de referência do osu!lazer
+https://github.com/ppy/osu/blob/master/osu.Game/Scoring/Legacy/ScoreInfoExtensions.cs
+
+Recursos do 6.4
+Após a atualização, recarregue as fontes de navegador no OBS uma vez. As capas são vinculadas à troca do mapa. Se a imagem ainda estiver carregando ou faltar, aparece o fundo padrão.
+Cada preset de fábrica tem seu próprio rascunho salvo automaticamente neste PC. Camadas, posições, estilo e barra do perfil ficam separados. O preset em uso é preservado ao atualizar. Se já veio com alguma camada indesejada, desmarque-a uma vez. Para recuperar o padrão, abra Meus presets e use Restaurar original. Desfazer reverte essa ação. 
+Camadas mostra primeiro as ativas. Use + Adicionar camada, o filtro ou o campo de busca. Clique no nome para editar e na caixa para ativar ou desativar.
+Posição reúne seleção múltipla, tamanho, coordenadas e alinhamento.
+Visual reúne estilo, cor, opacidade, ícones, transições e barra do perfil.
+Exibição reúne o modo fora da partida, resultados, teste no OBS e perfil online.
+Meus presets reúne criação, atualização, nomes e arquivos JSON.
+Cores automáticas, transições, resultados, modo fora da partida e perfil online são preferências gerais.
+
+Recursos do 6.3
+No OBS, atualize a fonte do navegador uma vez ao mudar de versão. Use http://127.0.0.1:27419/horizontal em 1920 × 1080 para ver todas as camadas. Uma URL individual mostra só aquele componente.
+O painel Testar HUD no OBS exibe dados fictícios por 10 segundos, inclusive na transmissão se estiver ao vivo. Clique de novo para parar. O teste termina ao começar uma partida. Fora da partida, o modo de seleção continua filtrando os componentes.
+Em Horizontal, o seletor mantém o nome do preset usado como base. Digite um nome e use Salvar como novo. Em Meus presets, Renomear usa o texto digitado e Excluir remove o preset da lista. A composição em uso continua salva ao fechar o programa. As opções gerais, fontes OBS e credenciais não são parte do preset.
+Barra do perfil aceita HP central, Progresso da música ou Ocultar. Para mostrar a barra, ative Perfil. O HP depende dos dados da versão do jogo. Sem leitura, o preenchimento não aparece.
+Estúdio Live
+Na aba Horizontal escolha Estúdio Live, depois Usar no OBS. Conecte o WebSocket e escolha a captura do jogo, câmera e fontes existentes do chat, inscrições e alertas. Deixe em branco as áreas que deseja preencher depois. As fontes de navegador dos widgets devem ser configuradas no OBS com o serviço da sua preferência. Pulse não acessa sua conta de streaming. Crie a cena e selecione-a no OBS. Ao alternar entre estúdio e jogo em tela cheia, aplique a montagem correspondente no OBS. As cenas horizontais compartilham o HUD ativo.
+Para montagem manual, use a fonte horizontal acima das capturas. Posições e tamanhos em pixels na base 1920 × 1080
+Jogo X 24 Y 124 • 1472 × 828
+Câmera X 1520 Y 58 • 376 × 212
+Chat X 1520 Y 331 • 376 × 427
+Inscrições X 1520 Y 817 • 376 × 85
+Alertas X 1520 Y 961 • 376 × 95
+
+Recursos do 6.2
+Em Horizontal, abaixo da prévia, ative ou desative Cores da capa, Transições e Resultados. Os três começam ligados e se aplicam às duas cenas completas. O tom da capa mantém contraste em fundos escuros. Na ausência de uma cor útil, vale a cor manual. Ver resultado mostra um exemplo apenas no editor. No OBS o cartão substitui os indicadores por 9 segundos ao sair de uma partida ou replay com todos os objetos contabilizados. Coloque o navegador acima do jogo no OBS.
+No menu Fora da partida, escolha se quer o mapa, mapa com gráfico, nada ou todos os componentes. A prévia de edição continua completa.
+As cinco novas camadas começam desligadas. Marque cada uma para adicionar ao HUD horizontal. Arraste e redimensione como as demais. Os endereços individuais são independentes do posicionamento no HUD.
+• /forecast — PP de 95%, 98%, 99% e 100% na seleção com o mapa e os mods disponíveis.
+• /full — projeção de PP para o mapa completo com a precisão atual e combo máximo sem misses. É uma estimativa.
+• /timing — os últimos 18 desvios na faixa de −100 a +100 ms. Esquerda indica adiantado. UR é dez vezes o desvio padrão dos desvios em milissegundos. Durante a partida, a barra aparece mesmo sem dados. O UR precisa de dois acertos com tempo disponível. Não se aplica a Catch.
+• /pace — KPS no último segundo, histórico de dois segundos e BPM equivalente a quatro cliques por batida.
+• /best — marque Recorde local para registrar partidas completas a partir de agora. Compara pontuação com a melhor anterior no mesmo cliente, jogador, mapa, modo e mods. Replays ficam de fora. Não importa histórico da conta.
+Em Compartilhar preset e entender as métricas, habilite ou desabilite os botões de arquivo. Exportar salva o estilo, posições, tamanhos e camadas do HUD horizontal em JSON. Importar substitui o HUD atual e permite desfazer com Ctrl + Z. Cores automáticas, resultados, transições, perfil, dados pessoais, canais e recordes ficam fora do arquivo.
+
+Primeiros passos no editor horizontal
+Os layouts antigos são mantidos. Escolha Órbita, Vinil, Arena ou Panorama em Horizontal → Escolher preset. Escolher um preset substitui o arranjo ativo. Para voltar, use Desfazer na mesma sessão. As alterações do HUD completo são salvas automaticamente neste PC e chegam à fonte horizontal no OBS.
+• Órbita destaca o perfil no topo, com braços curvos de progresso e um gráfico de dificuldade na lateral.
+• Vinil reúne a arte circular da faixa, a dificuldade, o ritmo, o placar e o perfil no rodapé.
+• Arena dá destaque ao perfil e ao gráfico e deixa os cartões nas extremidades da tela.
+• Panorama concentra as informações da partida na faixa superior.
+As imagens de demonstração usam dados ilustrativos. O fundo pontilhado e os contornos de edição aparecem somente no painel.
+
+Seleção e alinhamento
+Clique no nome ou no elemento para selecionar. A caixa ao lado do nome controla a visibilidade. Use Shift ou Ctrl + clique para alternar itens na seleção. Outra opção é ativar Seleção múltipla ou arrastar um retângulo a partir de uma área vazia. Ctrl+A seleciona tudo e Esc limpa a seleção.
+Arraste um item selecionado para mover o grupo. Arraste a alça inferior direita ou use Tamanho para escalar os elementos e as distâncias entre eles. Os botões Horizontal, Vertical e Ambos os eixos centralizam o retângulo inteiro. X e Y correspondem ao canto superior esquerdo. Use as setas para mover um pixel, Shift + seta para dez e Ctrl+Z para desfazer.
+Na aba Vertical, Centralizar na vertical restaura a posição central do conjunto. O alinhamento horizontal é automático. Se você usa montagem automática, reaplique o layout no OBS para alinhar as capturas.
+Os ícones podem aparecer em contorno, preenchidos ou ocultos. Essa opção afeta os símbolos do HUD, preservando as informações de texto.
+
+Perfil e dados
+Perfil online vem ativado e usa o ID ou nome do jogador da partida ou replay para consultar a página pública em osu.ppy.sh. O avatar vem de a.ppy.sh e a bandeira de flagcdn.com. Os rankings são os atuais no modo de jogo consultado. Quando o perfil não é encontrado, aparecem apenas os dados disponíveis. Para evitar consultas, desmarque Perfil online antes de jogar. As iniciais substituem avatares indisponíveis. Não é necessário entrar na conta.
+A dificuldade e os atributos são calculados localmente pelo rosu-pp. O BPM representa o ritmo principal ajustado à velocidade. O gráfico de mira e velocidade mostra a dificuldade relativa por trecho em osu!standard. O rastro exibe os dois primeiros botões selecionados e pulsa com a mudança dos contadores.
+
+Escolha do cliente
+Use um cliente de cada vez. O Pulse detecta o jogo em execução. Ao iniciar com os dois abertos, dá preferência ao lazer. Para trocar, feche o jogo atual e abra o outro. O leitor do lazer foi preparado para a versão 2026.1223.1 do Windows x64. O programa lê dados do processo local do jogo. Não precisa de gosumemory ou tosu em execução. Uma atualização do jogo pode exigir uma atualização do leitor.
+
+Botões no lazer
+Abra uma partida ou assista a um replay dentro do lazer. No osu!standard, K1 e K2 representam as ações esquerda e direita registradas pelo jogo. A indicação não identifica qual tecla física ou botão do mouse produziu a ação. SM representa Smoke, quando disponível. Os cliques vêm dos contadores do próprio jogo. Veja o estado na parte superior do Pulse e em Vertical > Teclas e cliques. O ajuste manual e a seleção de arquivo .osr pertencem ao modo stable. O replay do lazer usa o mesmo painel de contadores que a partida. O leitor mostra até quatro ações. Outros modos de jogo e mods personalizados ainda não foram validados. O PP é uma estimativa.
+
+Novos layouts
+Em Vertical, clique em Ver todos os 12 layouts. Palco, Topo, Rodapé, Estúdio, Dueto e Intervalo ampliam as opções de posição do jogo, música, câmera e teclas. Na aba Horizontal há 12 presets, incluindo Linha inferior, Lateral direita, Lateral esquerda, Quatro cantos e Câmera livre. Os estilos Clássico, Neon, Faixa e Sem fundo são independentes entre os dois formatos. A animação Pulso aparece em Teclas e cliques. Os ajustes de teclas são compartilhados pelas fontes.
+
+HUD horizontal
+1. Em Horizontal, escolha um dos doze presets. Fora da partida os dados de exemplo aparecem apenas na prévia.
+2. Arraste os cartões. Ao selecionar um deles, arraste o canto inferior direito para mudar o tamanho. Também é possível digitar X e Y, centralizar e ajustar a escala pelo controle Tamanho.
+3. As caixas de seleção controlam a visibilidade no HUD completo. A cor e a opacidade do HUD também afetam os widgets individuais. O formato e a escolha das teclas vêm da aba Vertical. As alterações são aplicadas imediatamente e salvas localmente. Desfazer funciona durante a sessão. Escolher outro preset substitui o arranjo atual.
+4. No OBS adicione uma Fonte de navegador acima da captura do jogo. Em OBS no Pulse copie o endereço do HUD horizontal e use 1920 × 1080. Mantenha a transparência padrão. Se o jogo já exibe os mesmos dados, oculte os indicadores duplicados. A captura da câmera horizontal fica a seu critério no OBS.
+
+Fontes de navegador
+A aba OBS oferece os links e tamanhos abaixo. Use o HUD inteiro para reduzir o número de fontes. Para montar seu próprio conjunto, adicione apenas as individuais desejadas. Elas funcionam tanto em cenas horizontais quanto verticais. O fundo é uma fonte opaca separada que pode ficar abaixo do jogo.
+
+1920 × 1080   HUD horizontal    http://127.0.0.1:27419/horizontal
+1080 × 1920   Cena vertical     http://127.0.0.1:27419/overlay
+ 224 × 100    PP                http://127.0.0.1:27419/pp
+ 424 × 106    Teclas            http://127.0.0.1:27419/keys
+ 560 × 112    Música e capa     http://127.0.0.1:27419/song
+ 560 × 56     Progresso         http://127.0.0.1:27419/progress
+ 220 × 100    Combo             http://127.0.0.1:27419/combo
+ 244 × 100    Precisão          http://127.0.0.1:27419/accuracy
+ 304 × 100    Pontuação         http://127.0.0.1:27419/score
+ 460 × 96     Acertos e erros   http://127.0.0.1:27419/hits
+ 320 × 80     Mods              http://127.0.0.1:27419/mods
+ 224 × 100    Combo máximo      http://127.0.0.1:27419/maxcombo
+ 256 × 256    Capa              http://127.0.0.1:27419/cover-art
+1920 × 1080   Fundo             http://127.0.0.1:27419/background
+
+Novas fontes independentes
+ 980 × 140    Perfil            http://127.0.0.1:27419/player
+ 580 × 174    Mapa detalhado    http://127.0.0.1:27419/beatmap
+ 552 × 138    Placar            http://127.0.0.1:27419/board
+ 370 × 98     Ritmo             http://127.0.0.1:27419/tempo
+ 396 × 132    Dificuldade       http://127.0.0.1:27419/strain
+ 544 × 98     Combo e PP        http://127.0.0.1:27419/duo
+ 374 × 128    Rastro de teclas  http://127.0.0.1:27419/taps
+
+Montagem automática opcional
+No OBS, crie uma fonte de captura de jogo e habilite o servidor WebSocket 5 em Ferramentas. No Pulse selecione o formato em OBS, conecte com porta e senha locais, selecione a fonte existente e crie a cena. O Pulse não salva a senha, altera a resolução global ou troca a cena em transmissão. A montagem usa a coleção de cenas padrão e centraliza o quadro na base existente. A câmera automática é exclusiva dos presets verticais. Após mudar a posição das áreas transparentes da vertical, aplique o layout novamente. Trocar formato, fontes ou reiniciar pode criar outra cena. As cenas com a mesma URL compartilham o mesmo layout. Ajustes de posição dentro do HUD horizontal são refletidos diretamente na fonte de navegador.
+
+Teclas e replays no stable
+No osu!standard, o Pulse consulta as duas teclas ativas no jogo a cada 200 ms. A indicação Ao vivo identifica essa leitura. Arquivo de configuração indica que o jogo não forneceu as teclas e o Pulse usou o arquivo salvo. Se um ajuste manual estiver ligado, volte a Automático no painel de ajuste das teclas. Usar o par mais clicado é uma função diferente, que escolhe entre teclado e mouse.
+Em partidas e replays o Pulse prioriza os cliques fornecidos pelo próprio jogo. Ative a sobreposição de teclas no osu!stable. Durante o replay, K1 e K2 representam as ações gravadas, e o painel mostra separadamente suas teclas atuais. O arquivo .osr continua disponível para replays de osu!standard quando a leitura nativa falhar. Um arquivo escolhido manualmente que corresponda a jogador, mapa e mods tem prioridade. Limpar libera a seleção. O ajuste manual de teclas não interfere no replay.
+Se o contador nativo não estiver disponível em uma partida normal, a leitura alternativa acompanha as teclas configuradas enquanto o osu! estiver em primeiro plano e o chat estiver fechado. O PP é uma estimativa do rosu-pp.
+Pedidos e Twitch
+Em Importar no, escolha o cliente ou mantenha Jogo detectado. Com o lazer aberto, o Pulse verifica o arquivo .osz, mantém uma cópia em %LOCALAPPDATA%/PulseStudio/Import/Songs e pede ao lazer para abri-lo. Enviado ao lazer significa apenas que a solicitação foi enviada. Confira a importação no jogo. Não selecione a pasta files do lazer como pasta Songs. A pasta Songs é exclusiva do stable.
+Em Pedidos, confira a pasta Songs do osu!stable. Cole https://www.twitch.tv/nomedocanal ou o nome e pressione Enter ou Conectar. Espere o indicador de conexão. O acesso é anônimo e somente leitura. O contador de mensagens permite verificar atividade. Teste enviando um link de conjunto no chat, como https://osu.ppy.sh/beatmapsets/39804. Também é possível colá-lo diretamente no Pulse. O chat aceita um link a cada 15 segundos e ignora links durante uma consulta.
+Manual começa ativo e requer um clique para baixar. Automático baixa todo novo conjunto válido. Dinâmico usa filtros de status e modo. Sem uma dificuldade específica, basta um modo compatível. Pedidos fora dos filtros ficam pendentes. A fila local guarda até 100 itens. Remover da fila não apaga o arquivo. O limite é de 150 MB por download. Metadados do osu! e pacotes do Beatconnect. Use Manual para revisar pedidos desconhecidos. Se necessário, pressione F5 na seleção de músicas.
+
+Validação
+
+Referência técnica do leitor do lazer
+tosuapp/tosu, sob LGPL-3.0. O Pulse inclui um leitor C# próprio baseado no formato dos dados do jogo descrito pelo projeto.
+https://github.com/tosuapp/tosu/blob/master/packages/tosu/src/memory/lazer.ts
+https://github.com/tosuapp/tosu/blob/master/packages/tosu/src/assets/offsets.json
+
+Código e licenças
+Pulse 7.4 Beta • GPL-3.0-or-later. Veja COPYING.txt.
+OsuMemoryDataProvider e ProcessMemoryDataFinder • Piotrekol • GPL-3.0-or-later
+https://github.com/Piotrekol/ProcessMemoryDataFinder
+rosu-pp-js 4.0.1 • MaxOhn • MIT • LICENSE-rosu.txt
+https://github.com/MaxOhn/rosu-pp-js
+O carregador pp.js foi adaptado para iniciar o módulo WebAssembly no WebView2.
+SharpCompress 0.48.1 • https://github.com/adamhathcock/sharpcompress
+Microsoft.Web.WebView2 e .NET 8 têm licenças próprias.
+Compile com o SDK .NET 8 no Windows dentro da pasta do projeto
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None
+
+
+
+
+
